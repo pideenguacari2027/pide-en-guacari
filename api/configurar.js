@@ -17,8 +17,14 @@ module.exports = async (req, res) => {
   const tema = String(q.tema || "");
   const ok = token && crypto.timingSafeEqual(crypto.createHash("sha256").update(token).digest(), Buffer.from(CFG.SETUP_HUELLA, "hex"));
   if (!ok) { await new Promise(r => setTimeout(r, 600)); res.status(401).send(pagina("Enlace no válido", "Este enlace de configuración no es correcto.")); return; }
-  if (!/^[A-Za-z0-9_-]{12,64}$/.test(tema)) { res.status(400).send(pagina("Falta el tema", "El enlace no trae un tema de avisos válido.")); return; }
   if (!listo()) { res.status(503).send(pagina("Falta la base de datos", "Conecta la base de datos Upstash al proyecto en Vercel y vuelve a abrir este enlace.")); return; }
+  const sal = String(q.sal || ""), hu = String(q.huella || "");
+  if (/^[0-9a-f]{32}$/.test(sal) && /^[0-9a-f]{64}$/.test(hu)) {
+    const [ok2] = await pipeline([["SET", "cfg:admin", JSON.stringify({ sal, huella: hu }), "NX"]]);
+    res.status(200).send(ok2 === "OK" ? pagina("Clave guardada ✅", "La clave del panel quedó guardada en la base de datos privada.") : pagina("Ya hay una clave", "La clave del panel ya estaba configurada. Para cambiarla, entra al panel y usa Cambiar clave."));
+    return;
+  }
+  if (!/^[A-Za-z0-9_-]{12,64}$/.test(tema)) { res.status(400).send(pagina("Falta el tema", "El enlace no trae un tema de avisos válido.")); return; }
   try {
     await pipeline([["SET", "cfg:ntfy", tema]]);
     await fetch(`https://ntfy.sh/${tema}?title=${encodeURIComponent("Avisos activados")}&tags=tada`, { method: "POST", body: "Desde ahora te llega un aviso con cada pedido de Pide en Guacarí." }).catch(() => {});

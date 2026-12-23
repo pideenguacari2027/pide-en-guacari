@@ -1,0 +1,9 @@
+{
+  "name": "pide-en-guacari",
+  "private": true,
+  "description": "Vitrina digital de los negocios de Guacarí",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}

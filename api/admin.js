@@ -1,29 +1,28 @@
 // Datos del panel de administración. Pide la clave guardada en Vercel como ADMIN_CLAVE.
-const crypto = require("crypto");
 const { listo, pipeline, hoyCol, semanaCol } = require("./_db");
 
-const CFG = require("./_config");
-function claveOk(dada) {
-  if (!dada) return false;
-  const real = process.env.ADMIN_CLAVE || "";
-  if (real) {
-    const a = crypto.createHash("sha256").update(String(dada)).digest();
-    const b = crypto.createHash("sha256").update(real).digest();
-    if (crypto.timingSafeEqual(a, b)) return true;
-  }
-  if (CFG.ADMIN_HUELLA) {
-    const h = crypto.scryptSync(String(dada).slice(0, 200), Buffer.from(CFG.ADMIN_SAL, "hex"), 32, { N: 2 ** 15, r: 8, p: 1, maxmem: 2 ** 26 });
-    return crypto.timingSafeEqual(h, Buffer.from(CFG.ADMIN_HUELLA, "hex"));
-  }
-  return false;
-}
+const { exigirClave, guardarClave } = require("./_auth");
 const obj = arr => { const o = {}; for (let i = 0; i < (arr || []).length; i += 2) o[arr[i]] = Number(arr[i + 1]); return o; };
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
-  if (!claveOk(req.headers["x-clave"])) { await new Promise(r => setTimeout(r, 600)); res.status(401).json({ error: "Clave incorrecta." }); return; }
   if (!listo()) { res.status(503).json({ error: "Falta conectar la base de datos en Vercel (Storage)." }); return; }
+  if (!(await exigirClave(req, res))) return;
+
+  if (req.method === "POST") {
+    let b = req.body;
+    if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
+    if (b && b.accion === "cambiarClave") {
+      const nueva = String(b.nueva || "");
+      if (nueva.length < 10 || nueva.length > 120) { res.status(400).json({ error: "La clave nueva debe tener entre 10 y 120 caracteres." }); return; }
+      await guardarClave(nueva);
+      res.status(200).json({ ok: true });
+      return;
+    }
+    res.status(400).json({ error: "Acción desconocida." });
+    return;
+  }
 
   try {
     const sem = semanaCol();

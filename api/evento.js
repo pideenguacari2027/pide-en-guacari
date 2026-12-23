@@ -1,21 +1,28 @@
 // Recibe eventos anónimos de la página: pedidos enviados y productos o negocios consultados.
 // No guarda nombres, teléfonos ni direcciones de los clientes.
 const { listo, pipeline, hoyCol, semanaCol, limpio, idOk } = require("./_db");
+const { enviarATodos } = require("./_push");
 
 // Aviso al celular del administrador con la app ntfy (tema secreto en la variable NTFY_TEMA de Vercel).
-async function notificar(a, hoy, temaDb) {
-  const tema = process.env.NTFY_TEMA || temaDb;
-  if (!tema || !/^[A-Za-z0-9_-]{8,64}$/.test(tema)) return;
+function mensaje(a, hoy) {
   const nombres = { glampa: "Glampa", galante: "Galante" };
   const neg = nombres[a.neg] || a.neg;
   const plata = "$" + Math.round(a.total).toLocaleString("es-CO");
-  const titulo = `Nuevo pedido en ${neg}`;
-  const texto = `${a.unidades} ${a.unidades === 1 ? "producto" : "productos"} por ${plata}. ${hoy === 1 ? "Hoy va 1 pedido" : `Hoy van ${hoy} pedidos`} por Pide en Guacarí.`;
+  return {
+    titulo: `Nuevo pedido en ${neg}`,
+    texto: `${a.unidades} ${a.unidades === 1 ? "producto" : "productos"} por ${plata}. ${hoy === 1 ? "Hoy va 1 pedido" : `Hoy van ${hoy} pedidos`} por Pide en Guacarí.`
+  };
+}
+
+// Aviso opcional con la app ntfy (tema guardado en la base o en NTFY_TEMA).
+async function notificar(m, temaDb) {
+  const tema = process.env.NTFY_TEMA || temaDb;
+  if (!tema || !/^[A-Za-z0-9_-]{8,64}$/.test(tema)) return;
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 3000);
   try {
-    await fetch(`https://ntfy.sh/${tema}?title=${encodeURIComponent(titulo)}&tags=shopping_cart&click=${encodeURIComponent("https://pide-en-guacari.vercel.app/admin.html")}`, {
-      method: "POST", body: texto, signal: ctrl.signal
+    await fetch(`https://ntfy.sh/${tema}?title=${encodeURIComponent(m.titulo)}&tags=shopping_cart&click=${encodeURIComponent("https://pide-en-guacari.vercel.app/admin.html")}`, {
+      method: "POST", body: m.texto, signal: ctrl.signal
     });
   } catch (e) { /* si falla el aviso, el pedido igual queda guardado */ }
   clearTimeout(t);
@@ -48,7 +55,7 @@ module.exports = async (req, res) => {
       const entrega = limpio(b.entrega, 30);
       const reg = { t: Date.now(), neg, items, total, entrega };
       aviso = { neg, total, unidades: items.reduce((s, it) => s + it.q, 0), idx: cmds.length };
-      cmds.push(["INCR", `ped:hoy:${dia}`], ["EXPIRE", `ped:hoy:${dia}`, VIDA], ["GET", "cfg:ntfy"]);
+      cmds.push(["INCR", `ped:hoy:${dia}`], ["EXPIRE", `ped:hoy:${dia}`, VIDA], ["GET", "cfg:ntfy"], ["GET", "cfg:vapid"], ["HGETALL", "cfg:subs"]);
       cmds.push(
         ["LPUSH", "ped:lista", JSON.stringify(reg)], ["LTRIM", "ped:lista", 0, 999],
         ["INCR", "ped:total"],
@@ -70,7 +77,13 @@ module.exports = async (req, res) => {
     } else { res.status(400).json({ ok: false }); return; }
 
     const r = await pipeline(cmds);
-    if (aviso) await notificar(aviso, r[aviso.idx], r[aviso.idx + 2]);
+    if (aviso) {
+      const m = mensaje(aviso, r[aviso.idx]);
+      await Promise.all([
+        notificar(m, r[aviso.idx + 2]),
+        enviarATodos(m.titulo, m.texto, r[aviso.idx + 3], r[aviso.idx + 4]).catch(() => 0)
+      ]);
+    }
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(500).json({ ok: false });

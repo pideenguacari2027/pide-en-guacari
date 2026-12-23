@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Panel Pide en Guacarí</title>
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="apple-touch-icon" href="/img/icono-180.png">
+<meta name="theme-color" content="#ff5a1f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panel PeG">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
@@ -44,7 +49,6 @@ input{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:
 <header>
   <h1>Pide en <i>Guacarí</i> · Panel</h1>
   <div class="sp" id="acciones" hidden>
-    <button class="btn w" type="button" id="notif">Activar avisos</button>
     <button class="btn" type="button" id="salir">Salir</button>
   </div>
 </header>
@@ -59,6 +63,15 @@ input{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:
 
   <div id="panel" hidden>
     <div class="aviso" id="nuevos" hidden></div>
+    <section class="card" id="notiCard" style="margin-top:14px">
+      <h2 style="margin-bottom:6px">🔔 Notificaciones de pedidos</h2>
+      <p class="nota" id="notiEstado" style="margin:0 0 10px">Recibe un aviso en este celular cada vez que alguien haga un pedido, aunque tengas la página cerrada. Solo te llegan a ti.</p>
+      <div id="notiIos" hidden style="background:var(--bg);border-radius:14px;padding:12px;margin-bottom:10px;font-weight:700">En iPhone primero: toca <b>Compartir</b> (el cuadrito con la flecha) → <b>Agregar a inicio</b>. Luego abre el panel desde ese ícono nuevo y vuelve a esta sección.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn" type="button" id="notiActivar">Activar en este celular</button>
+        <button class="btn w" type="button" id="notiProbar" style="border:2px solid var(--line)" hidden>Enviar prueba</button>
+      </div>
+    </section>
     <div class="kpis" style="margin-top:14px">
       <div class="card kpi"><span>Pedidos esta semana</span><b id="kSem">0</b></div>
       <div class="card kpi"><span>Plata movida esta semana</span><b id="kPlataSem">$0</b></div>
@@ -90,6 +103,16 @@ input{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:
       <h2 style="margin-bottom:10px">Últimos pedidos</h2>
       <div id="ultimos"></div>
     </section>
+
+    <details class="card" style="margin-top:20px">
+      <summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">Cambiar clave del panel</summary>
+      <form id="formClave" style="display:grid;gap:10px;margin-top:10px;max-width:420px">
+        <input type="password" id="claveNueva" placeholder="Clave nueva (mínimo 10 caracteres)" autocomplete="new-password" aria-label="Clave nueva">
+        <input type="password" id="claveRepite" placeholder="Repite la clave nueva" autocomplete="new-password" aria-label="Repite la clave nueva">
+        <button class="btn" type="submit">Guardar clave nueva</button>
+        <p class="nota" id="claveMsg" aria-live="polite"></p>
+      </form>
+    </details>
   </div>
 </main>
 <script src="datos.js"></script>
@@ -149,6 +172,7 @@ async function entrar(){
     try { sessionStorage.setItem("pg-clave", clave); } catch(e) {}
     $("login").hidden = true; $("panel").hidden = false; $("acciones").hidden = false;
     pintar(d);
+    estadoNoti();
     clearInterval(timer);
     timer = setInterval(() => cargar().then(pintar).catch(() => {}), 60000);
   } catch(e) {
@@ -159,10 +183,53 @@ async function entrar(){
 $("login").addEventListener("submit", e => { e.preventDefault(); clave = $("clave").value; entrar(); });
 $("salir").addEventListener("click", () => { try { sessionStorage.removeItem("pg-clave"); } catch(e) {} clave = ""; clearInterval(timer); $("panel").hidden = true; $("acciones").hidden = true; $("login").hidden = false; $("clave").value = ""; });
 $("nuevos").addEventListener("click", e => { if (e.target.id === "ok"){ guardarVisto(parseInt($("nuevos").dataset.total)||0); $("nuevos").hidden = true; document.title = "Panel Pide en Guacarí"; } });
-$("notif").addEventListener("click", async () => {
-  if (!("Notification" in window)) { $("notif").textContent = "Este navegador no permite avisos"; return; }
-  const p = await Notification.requestPermission().catch(() => "denied");
-  $("notif").textContent = p === "granted" ? "Avisos activados" : "Avisos bloqueados";
+const esIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const soporta = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const b64 = s => { const p = "=".repeat((4 - s.length % 4) % 4); const r = atob((s + p).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); };
+async function api(url, opts){ const r = await fetch(url, {...(opts||{}), headers:{"Content-Type":"application/json","x-clave":clave}}); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || "Error"); return d; }
+async function estadoNoti(){
+  if (esIOS && !instalada){ $("notiIos").hidden = false; }
+  if (!soporta){ $("notiEstado").textContent = esIOS ? "En iPhone las notificaciones funcionan cuando abres el panel desde el ícono en la pantalla de inicio." : "Este navegador no permite notificaciones. Prueba con Chrome."; $("notiActivar").hidden = !esIOS || instalada; if (esIOS && !instalada) $("notiActivar").hidden = true; return; }
+  try {
+    const reg = await navigator.serviceWorker.getRegistration("/admin.html");
+    const sub = reg && await reg.pushManager.getSubscription();
+    if (sub && Notification.permission === "granted"){ $("notiEstado").textContent = "✅ Este celular ya recibe los avisos de pedidos."; $("notiActivar").textContent = "Volver a activar"; $("notiProbar").hidden = false; }
+  } catch(e) {}
+}
+$("notiActivar").addEventListener("click", async () => {
+  const b = $("notiActivar"); b.disabled = true; b.textContent = "Activando…";
+  try {
+    if (!soporta) throw new Error(esIOS ? "Primero agrega el panel a la pantalla de inicio y ábrelo desde ahí." : "Este navegador no permite notificaciones.");
+    const permiso = await Notification.requestPermission();
+    if (permiso !== "granted") throw new Error("No diste permiso. Actívalo en la configuración del navegador para este sitio.");
+    const reg = await navigator.serviceWorker.register("/sw-admin.js", {scope: "/admin.html"});
+    await navigator.serviceWorker.ready;
+    const {publicKey} = await api("/api/push");
+    let sub = await reg.pushManager.getSubscription();
+    if (sub) { try { await sub.unsubscribe(); } catch(e) {} }
+    sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64(publicKey)});
+    await api("/api/push", {method:"POST", body: JSON.stringify({accion:"suscribir", suscripcion: sub.toJSON()})});
+    $("notiEstado").textContent = "✅ Listo. Este celular ya recibe un aviso con cada pedido.";
+    $("notiProbar").hidden = false; b.textContent = "Volver a activar";
+  } catch(e) {
+    $("notiEstado").textContent = "⚠️ " + e.message; b.textContent = "Activar en este celular";
+  }
+  b.disabled = false;
+});
+$("notiProbar").addEventListener("click", async () => {
+  const b = $("notiProbar"); b.disabled = true;
+  try { const d = await api("/api/push", {method:"POST", body: JSON.stringify({accion:"probar"})}); b.textContent = d.enviados ? "Prueba enviada ✔" : "No hay celulares activados"; }
+  catch(e) { b.textContent = "No se pudo enviar"; }
+  setTimeout(() => { b.textContent = "Enviar prueba"; b.disabled = false; }, 3000);
+});
+$("formClave").addEventListener("submit", async e => {
+  e.preventDefault();
+  const n = $("claveNueva").value, r = $("claveRepite").value;
+  if (n.length < 10) { $("claveMsg").textContent = "La clave debe tener al menos 10 caracteres."; return; }
+  if (n !== r) { $("claveMsg").textContent = "Las dos claves no coinciden."; return; }
+  try { await api("/api/admin", {method:"POST", body: JSON.stringify({accion:"cambiarClave", nueva:n})}); clave = n; try { sessionStorage.setItem("pg-clave", n); } catch(x) {} $("claveMsg").textContent = "✅ Clave cambiada. Desde ahora entra con la nueva."; $("formClave").reset(); }
+  catch(x) { $("claveMsg").textContent = "⚠️ " + x.message; }
 });
 if (clave) entrar();
 }
