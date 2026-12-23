@@ -160,14 +160,19 @@ const PROMOS_SEMANA = [
   {neg:"glampa", t:"Combo Glampa", d:"Hamburguesa clásica, papas y gaseosa, a $25.000.", img:"img/clasica.webp", ejemplo:true}
 ];
 
-/* Tipos de negocio. tipoNegocio de cada negocio debe ser uno de estos id. */
+/* Tipos de negocio. tipoNegocio de cada negocio debe ser uno de estos id.
+   Para ropa, agrega también sub:"ropa" o sub:"accesorios". */
 const TIPOS_NEGOCIO = [
   {id:"comida", n:"Restaurantes y comidas", c:"#ff5a1f"},
-  {id:"ropa", n:"Ropa y moda", c:"#e6007e", vacio:"Muy pronto: tiendas de ropa", invita:"¿Vendes ropa, zapatos o accesorios en Guacarí? Muestra tu catálogo aquí y recibe pedidos por WhatsApp."},
-  {id:"ferreteria", n:"Ferreterías", c:"#2a9fd6", vacio:"Muy pronto: ferreterías", invita:"¿Tienes una ferretería en Guacarí? Publica tus productos y precios, y recibe pedidos por WhatsApp."},
+  {id:"ropa", n:"Ropa y moda", c:"#e6007e", vacio:"Muy pronto: ropa y moda", invita:"¿Vendes ropa, zapatos, gafas, gorras o accesorios en Guacarí? Muestra tu catálogo aquí y recibe pedidos por WhatsApp.",
+    subs:[{id:"ropa", n:"Ropa y zapatos"}, {id:"accesorios", n:"Gafas, gorras y accesorios"}]},
   {id:"licores", n:"Licores 24/7", c:"#7b2cbf", vacio:"Muy pronto: licores 24/7", invita:"¿Vendes licores en Guacarí? Recibe pedidos por WhatsApp a cualquier hora.", nota:"Venta solo a mayores de 18 años, con los permisos y horarios que exige el municipio."}
 ];
 
 /* Fotos de Guacarí (iglesia, letrero Yo amo Guacarí, parque...). Usa fotos propias o con permiso del autor.
    Ejemplo: {img:"img/iglesia.webp", t:"Iglesia de Guacarí"} */
-const GUACARI_FOTOS = [];
+const GUACARI_FOTOS = [
+  {img:"img/gq-iglesia.webp", t:"Iglesia de Guacarí"},
+  {img:"img/gq-saman.webp", t:"El samán histórico del parque"},
+  {img:"img/gq-moneda.webp", t:"Monumento al Árbol de Guacarí"}
+];

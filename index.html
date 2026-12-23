@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pide en Guacarí</title>
+<meta name="description" content="Pide en Guacarí: menús, precios, promociones y pedidos por WhatsApp de los negocios de Guacarí, Valle del Cauca.">
+<meta property="og:title" content="Pide en Guacarí">
+<meta property="og:description" content="Menús, promos y pedidos por WhatsApp de los negocios de Guacarí.">
+<meta property="og:image" content="https://pide-en-guacari.vercel.app/img/gq-iglesia.webp">
 <meta name="claude:search" content="Vitrina digital de los negocios de Guacarí, Valle del Cauca, al estilo de una app de pedidos: destacados rotativos, antojos por categoría, productos con foto, tamaños y precio, carrito animado y pedido enviado por WhatsApp directo a cada negocio. Colores vivos naranja, fucsia y amarillo con fotos de pizzas, pastas, hamburguesas y fresas con crema.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,8 +62,13 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 <main id="home">
 <style>
 .hero{background:var(--or);color:#fff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:var(--or2);right:-140px;top:-160px}
-.hero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--fu);left:-120px;bottom:-170px;opacity:.9}
+.hero .slides{position:absolute;inset:0;z-index:0}
+.hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.hero .slides img.on{opacity:1;animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+.hero .shade{position:absolute;inset:0;z-index:0;background:linear-gradient(105deg,rgba(255,90,31,.96) 0%,rgba(255,90,31,.86) 42%,rgba(230,0,126,.35) 100%)}
+.hero .place{position:absolute;right:max(16px,4vw);bottom:12px;z-index:2;background:rgba(20,8,2,.55);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:5px 12px;display:flex;gap:6px;align-items:center}
+.hero .place i{width:8px;height:8px;border-radius:50%;background:var(--am)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:34px 46px}
 .hero h1{font-size:clamp(36px,6vw,58px);font-weight:700}
 .hero h1 span{display:block;color:var(--am)}
@@ -78,8 +87,12 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .float.d2{animation-delay:-1.6s}.float.d3{animation-delay:-3.2s}
 @keyframes float{50%{translate:0 -10px}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-block:26px 30px}.stack{height:300px}}
+@media(max-width:760px){.hero .shade{background:linear-gradient(180deg,rgba(255,90,31,.8) 0%,rgba(255,90,31,.72) 55%,rgba(230,0,126,.62) 100%)}}
 </style>
 <section class="hero">
+  <div class="slides" id="slides" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <span class="place" id="place" aria-live="off"><i></i><span id="placeTxt">Guacarí, Valle del Cauca</span></span>
   <div class="wrap">
     <div>
       <h1>¿Qué se te antoja hoy? <span>Pídelo en Guacarí.</span></h1>
@@ -120,6 +133,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .pcard{flex:0 0 min(70%,250px);scroll-snap-align:start;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(120,40,0,.12);display:flex;flex-direction:column;transition:transform .2s;position:relative}
 .pcard:hover{transform:translateY(-5px)}
 .pcard .ph{aspect-ratio:1/1;overflow:hidden;position:relative;display:grid;place-items:center}
+.rank{position:absolute;top:10px;left:10px;z-index:1;background:var(--fu);color:#fff;font:700 18px Fredoka,sans-serif;border-radius:12px;padding:2px 10px;box-shadow:0 3px 0 #a3005a}
 .pcard .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
 .pcard:hover .ph img{transform:scale(1.08)}
 .pcard .bd{padding:12px 14px 14px;display:grid;gap:2px;flex:1}
@@ -198,18 +212,26 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .tipo .ti{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
 .tipo:hover{transform:translateY(-2px)}
 .tipo[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tipo.sm{min-height:44px;padding:0 14px;font-size:14px}
+.tipo.sm[aria-pressed=true]{background:var(--fu);border-color:var(--fu);color:#fff}
 .vacio{border:3px dashed var(--line);border-radius:26px;padding:24px;display:grid;gap:10px;justify-items:start;background:var(--card)}
 .vacio h3{font-size:24px;color:var(--fu)}
 </style>
 <section class="wrap sec">
   <div class="head"><h2>Negocios de Guacarí</h2><span class="small">El orden cambia cada día para que todos tengan su vitrina</span></div>
   <div class="tipos scroll" id="tipos" role="toolbar" aria-label="Tipo de negocio"></div>
+  <div class="tipos scroll" id="subtipos" role="toolbar" aria-label="Subcategoría" hidden style="margin-top:-6px"></div>
   <div class="bizgrid" id="bizList"></div>
 </section>
 <section class="wrap sec" id="promos">
   <div class="head"><h2>Promociones de la semana</h2></div>
   <p style="margin:-4px 0 14px;font-weight:700">El plato estrella de cada negocio: lo que más quieren mover esta semana.</p>
   <div class="promogrid" id="promoGrid"></div>
+</section>
+<section class="wrap sec">
+  <div class="head"><h2 id="railTitle">Lo más pedido de la semana</h2><div class="navs"><button type="button" data-rail="-1" aria-label="Anteriores">‹</button><button type="button" data-rail="1" aria-label="Siguientes">›</button></div></div>
+  <p class="small" id="railNota" style="margin:-4px 0 6px;font-weight:700">Se arma solo con lo que más piden y consultan en Guacarí esta semana.</p>
+  <div class="rail" id="rail"></div>
 </section>
 <section class="wrap sec">
   <div class="head"><h2>Destacados</h2><div class="navs"><button type="button" data-ads="-1" aria-label="Destacado anterior">‹</button><button type="button" data-ads="1" aria-label="Destacado siguiente">›</button></div></div>
@@ -254,50 +276,31 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
   <div id="semanaBox"></div>
 </section>
 
-<section class="wrap sec">
-  <div class="head"><h2>Lo más antojado</h2><div class="navs"><button type="button" data-rail="-1" aria-label="Anteriores">‹</button><button type="button" data-rail="1" aria-label="Siguientes">›</button></div></div>
-  <div class="rail" id="rail"></div>
-</section>
+
 
 <style>
 .guaca{background:#1f6b3a;color:#fff;overflow:hidden}
 .guaca .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
 .guaca h2{color:#fff;font-size:clamp(30px,4.4vw,46px)}
 .guaca p{font-size:17px;max-width:32em}
-.guaca svg{width:100%;height:auto;display:block}
-.gfotos{display:flex;gap:12px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none}
-.gfotos figure{margin:0;flex:0 0 auto}
-.gfotos img{height:180px;width:auto;border-radius:20px;display:block}
-.gfotos figcaption{font-size:13px;opacity:.85;margin-top:4px}
+.yo{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:#fff;color:#1f6b3a;font:700 28px Fredoka,sans-serif;border-radius:16px;padding:8px 18px;box-shadow:0 6px 0 #0f3d20;transform:rotate(-2deg)}
+.yo b{color:var(--fu)}
+.mosaico{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(320px,42vw,440px)}
+.mosaico figure{margin:0;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.mosaico figure:first-child{grid-row:span 2}
+.mosaico img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.mosaico figure:hover img{transform:scale(1.07)}
+.mosaico figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#1f3d26;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px}
 @media(max-width:760px){.guaca .wrap{grid-template-columns:1fr}}
 </style>
 <section class="guaca sec" id="guacari">
   <div class="wrap">
     <div>
       <h2>Guacarí, tierra de samanes</h2>
-      <p>A una hora de Cali, con su parque de samanes, el fiambre y su gente. Aquí encuentras lo mejor de nuestros negocios, para vecinos y para quienes nos visitan.</p>
-      <div class="gfotos" id="gfotos" hidden></div>
+      <p>A una hora de Cali, con su iglesia, su parque de samanes y el monumento al Árbol de Guacarí, el mismo que quedó en la moneda de 500 pesos. Aquí encuentras lo mejor de nuestros negocios, para vecinos y para quienes nos visitan.</p>
+      <span class="yo">YO <b>❤</b> GUACARÍ</span>
     </div>
-    <svg viewBox="0 0 560 330" role="img" aria-label="Ilustración del parque de Guacarí con un samán y el letrero Yo amo Guacarí">
-      <rect width="560" height="330" fill="#7ad3ff"/>
-      <circle cx="470" cy="70" r="38" fill="#ffd166"/>
-      <ellipse cx="280" cy="330" rx="340" ry="70" fill="#2f8a4a"/>
-      <ellipse cx="280" cy="318" rx="300" ry="40" fill="#3fa65a"/>
-      <path d="M150 300c6-60 2-96-8-130h26c8 34 12 70 18 130z" fill="#6b4226"/>
-      <path d="M150 180c-30-14-58-18-96-18M168 174c28-16 56-20 92-20" stroke="#6b4226" stroke-width="9" fill="none" stroke-linecap="round"/>
-      <ellipse cx="160" cy="132" rx="170" ry="56" fill="#2f7d43"/>
-      <ellipse cx="150" cy="112" rx="140" ry="40" fill="#4aa45e"/>
-      <ellipse cx="140" cy="98" rx="96" ry="24" fill="#74c486"/>
-      <g fill="#e8467c"><circle cx="70" cy="110" r="5"/><circle cx="120" cy="88" r="4"/><circle cx="190" cy="92" r="5"/><circle cx="240" cy="118" r="4"/><circle cx="96" cy="140" r="4"/></g>
-      <g>
-        <rect x="262" y="222" width="282" height="74" rx="14" fill="#fff"/>
-        <rect x="262" y="286" width="282" height="12" rx="5" fill="#dcdcdc"/>
-        <rect x="282" y="298" width="10" height="26" fill="#9a9a9a"/><rect x="514" y="298" width="10" height="26" fill="#9a9a9a"/>
-        <text x="278" y="276" font-family="Fredoka,sans-serif" font-weight="700" font-size="38" fill="#ff5a1f">YO</text>
-        <path d="M357 252c-7-9-21-3-18 7 3 8 18 17 18 17s15-9 18-17c3-10-11-16-18-7z" fill="#e6007e"/>
-        <text x="384" y="276" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#1f6b3a">GUACARÍ</text>
-      </g>
-    </svg>
+    <div class="mosaico" id="gfotos"></div>
   </div>
 </section>
 
@@ -469,6 +472,23 @@ pre.msg{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:1
   </div>
 </div>
 
+<div class="sheet" id="welcomeSheet" hidden role="dialog" aria-modal="true" aria-labelledby="welTitle">
+  <div class="panel">
+    <h2 id="welTitle">¡Bienvenido a Pide en Guacarí!</h2>
+    <p style="margin:0 0 8px;font-weight:700">Antes de entrar, ten en cuenta:</p>
+    <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+      <li><b>Somos una vitrina e intermediario.</b> Te mostramos los negocios de Guacarí y te ayudamos a enviarles tu pedido por WhatsApp.</li>
+      <li><b>Cada negocio responde</b> por sus productos, precios, calidad, tiempos y domicilios.</li>
+      <li><b>El pago es directo al negocio.</b> Pide en Guacarí no recibe ni maneja tu plata.</li>
+      <li><b>Bebidas alcohólicas solo para mayores de 18 años.</b></li>
+      <li>Para armar tu pedido usamos tu nombre y, si pides domicilio, tu dirección, y se los enviamos solo al negocio que escojas.</li>
+    </ul>
+    <div class="acts" style="margin-top:12px"><button class="btn ghost" type="button" data-legal="terminos">Leer términos</button><button class="btn ghost" type="button" data-legal="privacidad">Política de datos</button></div>
+    <label class="check" style="margin-top:14px"><input type="checkbox" id="noMostrar" checked><span>No volver a mostrar este mensaje</span></label>
+    <button class="btn" type="button" id="aceptoEntrar" style="width:100%;margin-top:12px">Acepto y entro</button>
+  </div>
+</div>
+
 <div class="sheet" id="cartSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="panel">
     <button class="close" type="button" data-close aria-label="Cerrar">×</button>
@@ -578,10 +598,10 @@ function addBtn(p){
   return p.it.opts ? `<button class="plus" type="button" data-ver="${key}" aria-label="Escoger tamaño de ${esc(p.it.n)}">+</button>`
                    : `<button class="plus" type="button" data-add="${esc(p.neg.id)}|${esc(p.it.id)}" aria-label="Agregar ${esc(p.it.n)}">+</button>`;
 }
-function pcard(p){
+function pcard(p, rank){
   const q = qtyItem(p.neg.id, p.it);
   const key = `${esc(p.neg.id)}|${esc(p.it.id)}`;
-  return `<article class="pcard"><div class="ph clickable" data-ver="${key}">${photo(p)}${q?`<span class="inc">${q}</span>`:""}</div>
+  return `<article class="pcard"><div class="ph clickable" data-ver="${key}">${rank?`<span class="rank">#${rank}</span>`:""}${photo(p)}${q?`<span class="inc">${q}</span>`:""}</div>
     <div class="bd"><h3 class="clickable" data-ver="${key}">${esc(p.it.n)}</h3><span class="by">${esc(p.neg.nombre)}</span>
     <div class="row"><span class="pr">${precioTxt(p.it)}</span>${addBtn(p)}</div></div></article>`;
 }
@@ -601,9 +621,20 @@ function irAd(i){
   const el = $("ads").children[adIx]; if (el) $("ads").scrollTo({left: el.offsetLeft - $("ads").offsetLeft, behavior: calm ? "auto" : "smooth"});
 }
 function autoAds(){ clearInterval(adTimer); if (!calm) adTimer = setInterval(() => { if (!document.hidden && !actual) irAd(adIx+1); }, 5000); }
+let TOP = null;
 function renderRail(){
-  const porNeg = ORDEN.map(n => mezclar(PRODUCTOS.filter(p => p.neg===n && p.it.top), 3));
-  $("rail").innerHTML = intercalar(porNeg).map(pcard).join("");
+  const top = (TOP || []).map(t => findProd(t.neg, t.item)).filter(Boolean).slice(0, 10);
+  if (top.length >= 3){
+    $("railNota").textContent = "Se arma solo con lo que más piden y consultan en Guacarí esta semana.";
+    $("rail").innerHTML = top.map((p,i) => pcard(p, i+1)).join("");
+  } else {
+    $("railNota").textContent = "Esta lista se arma sola con los pedidos y consultas de la semana. Mientras se llena, aquí van los favoritos de la casa.";
+    $("rail").innerHTML = intercalar(ORDEN.map(n => mezclar(PRODUCTOS.filter(p => p.neg===n && p.it.top), 3))).map(p => pcard(p)).join("");
+  }
+}
+function cargarTop(){
+  if (!/^https?:/.test(location.protocol)) return;
+  fetch("/api/top").then(r => r.ok ? r.json() : null).then(d => { if (d && Array.isArray(d.items)) { TOP = d.items; if (!actual) renderRail(); } }).catch(() => {});
 }
 function renderRes(){
   const sec = $("resultados");
@@ -660,20 +691,46 @@ function renderTipos(){
   $("tipos").innerHTML = `<button class="tipo" type="button" data-tipo="" aria-pressed="${!tipoNeg}"><span class="ti" style="background:var(--or)"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="#fff"/></svg></span>Todos</button>`
     + T.map(t => `<button class="tipo" type="button" data-tipo="${esc(t.id)}" aria-pressed="${tipoNeg===t.id}"><span class="ti" style="background:${esc(t.c)}">${TIPO_ICON[t.id]||""}</span>${esc(t.n)}</button>`).join("");
 }
+let subNeg = null;
+function renderSubs(T){
+  const box = $("subtipos");
+  if (!T || !T.subs){ box.hidden = true; box.innerHTML = ""; return; }
+  box.hidden = false;
+  box.innerHTML = `<button class="tipo sm" type="button" data-sub2="" aria-pressed="${!subNeg}">Todo en ${esc(T.n.toLowerCase())}</button>` + T.subs.map(x => `<button class="tipo sm" type="button" data-sub2="${esc(x.id)}" aria-pressed="${subNeg===x.id}">${esc(x.n)}</button>`).join("");
+}
 function renderBiz(){
   renderTipos();
-  const lista = ORDEN.filter(n => !tipoNeg || tipoDe(n)===tipoNeg);
+  const T0 = (typeof TIPOS_NEGOCIO !== "undefined" ? TIPOS_NEGOCIO : []).find(t => t.id===tipoNeg);
+  renderSubs(T0);
+  const lista = ORDEN.filter(n => (!tipoNeg || tipoDe(n)===tipoNeg) && (!subNeg || n.sub===subNeg));
   const T = (typeof TIPOS_NEGOCIO !== "undefined" ? TIPOS_NEGOCIO : []).find(t => t.id===tipoNeg);
   if (!lista.length && T){
-    $("bizList").innerHTML = `<div class="vacio" style="grid-column:1/-1"><h3>${esc(T.vacio || "Muy pronto")}</h3><span style="font-weight:700">${esc(T.invita || "¿Tienes un negocio así en Guacarí? Ponlo en la vitrina.")}</span>${T.nota?`<span class="small" style="font-weight:700">${esc(T.nota)}</span>`:""}<button class="btn" type="button" data-unirse="${esc(T.n)}">Quiero estar aquí</button></div>`;
+    const S = subNeg && T.subs ? T.subs.find(x => x.id===subNeg) : null;
+    $("bizList").innerHTML = `<div class="vacio" style="grid-column:1/-1"><h3>${esc(S ? "Muy pronto: " + S.n.toLowerCase() : (T.vacio || "Muy pronto"))}</h3><span style="font-weight:700">${esc(T.invita || "¿Tienes un negocio así en Guacarí? Ponlo en la vitrina.")}</span>${T.nota?`<span class="small" style="font-weight:700">${esc(T.nota)}</span>`:""}<button class="btn" type="button" data-unirse="${esc(T.n)}">Quiero estar aquí</button></div>`;
     return;
   }
   $("bizList").innerHTML = lista.map(bizCard).join("") + `<a class="biz join" href="#unete"><h3>Tu negocio aquí</h3><span class="small" style="font-weight:700">El primer mes es gratis</span></a>`;
 }
+const FOTOS_G = typeof GUACARI_FOTOS !== "undefined" ? GUACARI_FOTOS : [];
 function renderGuacari(){
-  const F = typeof GUACARI_FOTOS !== "undefined" ? GUACARI_FOTOS : [];
-  $("gfotos").hidden = !F.length;
-  $("gfotos").innerHTML = F.map(f => `<figure><img src="${esc(f.img)}" alt="${esc(f.t)}" loading="lazy"><figcaption>${esc(f.t)}</figcaption></figure>`).join("");
+  $("gfotos").innerHTML = FOTOS_G.slice(0,3).map(f => `<figure><img src="${esc(f.img)}" alt="${esc(f.t)}" loading="lazy"><figcaption>${esc(f.t)}</figcaption></figure>`).join("");
+}
+let slideIx = 0, slideTimer;
+function iniciarSlides(){
+  if (!FOTOS_G.length) return;
+  $("slides").innerHTML = FOTOS_G.map((f,i) => `<img src="${esc(f.img)}" alt="" ${i?'loading="lazy"':''}>`).join("");
+  const imgs = [...$("slides").children];
+  const mostrar = i => { imgs.forEach((im,k) => im.classList.toggle("on", k===i)); $("placeTxt").textContent = FOTOS_G[i].t; };
+  mostrar(0);
+  if (calm || imgs.length < 2) return;
+  clearInterval(slideTimer);
+  slideTimer = setInterval(() => { if (document.hidden) return; slideIx = (slideIx+1) % imgs.length; mostrar(slideIx); }, 6000);
+}
+const TERMS_KEY = "pide-guacari-terminos-v1";
+function bienvenida(){
+  let ok = false;
+  try { ok = localStorage.getItem(TERMS_KEY) === "1" || sessionStorage.getItem(TERMS_KEY) === "1"; } catch(e) {}
+  if (!ok) open("welcomeSheet");
 }
 const tieneAlcohol = () => cartLines().some(l => l.cat.tipo==="coctel");
 function renderHome(){ renderChips(); renderRes(); renderBiz(); renderPromos(); renderAds(); renderSemana(); renderRail(); renderGuacari(); autoAds(); }
@@ -725,7 +782,15 @@ function renderProd(){
     <div class="stepper"><button type="button" data-pq="-1" aria-label="Menos">−</button><b id="pQ">${psel.q}</b><button type="button" data-pq="1" aria-label="Más">+</button></div>
     <button class="btn" type="button" id="pAdd" style="width:100%">Agregar ${psel.q} · ${cop(v.p*psel.q)}</button>`;
 }
-function verProd(nid, iid){ psel = {nid, iid, vi:0, q:1}; renderProd(); closeAll(); open("prodSheet"); }
+function verProd(nid, iid){ psel = {nid, iid, vi:0, q:1}; renderProd(); closeAll(); open("prodSheet"); registrar({tipo:"vista", neg:nid, item:iid}); }
+function registrar(ev){
+  try {
+    if (!/^https?:/.test(location.protocol)) return;
+    const b = JSON.stringify(ev);
+    if (navigator.sendBeacon && navigator.sendBeacon("/api/evento", new Blob([b], {type:"application/json"}))) return;
+    fetch("/api/evento", {method:"POST", headers:{"Content-Type":"application/json"}, body:b, keepalive:true}).catch(() => {});
+  } catch(e) {}
+}
 
 function renderBar(bump){
   const lines = cartLines();
@@ -774,14 +839,15 @@ function renderCart(){
 }
 function buildMsg(neg, ls){
   const total = ls.reduce((s,l) => s+l.q*l.v.p, 0);
-  let m = `Hola ${neg.nombre}, quiero hacer un pedido desde Pide en Guacarí:\n\n`;
+  let m = `¡Hola ${neg.nombre}! 👋 Te hicieron un pedido por *Pide en Guacarí* 🧡\n\n*Pedido:*\n`;
   m += ls.map(l => `• ${l.q} x ${nombreVar(l)} (${cop(l.v.p*l.q)})`).join("\n");
-  m += `\n\nTotal aproximado: ${cop(total)}`;
+  m += `\n\n*Total aproximado:* ${cop(total)}`;
   m += `\nNombre: ${$("nombre").value.trim()}`;
   m += `\nEntrega: ${$("entrega").value}`;
   if ($("entrega").value !== "Recojo en el local") m += `\nDirección: ${$("direccion").value.trim()}`;
   m += `\nPago: ${$("pago").value}`;
   if ($("nota").value.trim()) m += `\nNota: ${$("nota").value.trim()}`;
+  m += `\n\nPor favor confírmame el total y el tiempo de entrega. ¡Gracias!`;
   return m;
 }
 function abrirAdmin(txt, titulo){
@@ -797,23 +863,24 @@ function closeAll(){ document.querySelectorAll(".sheet").forEach(s => s.hidden =
 const LEGAL = {
   privacidad:{t:"Política de tratamiento de datos", h:`
     <p>Pide en Guacarí trata los datos personales según la Ley 1581 de 2012 de Colombia (Habeas Data).</p>
-    <h3>Qué datos pedimos</h3><p>Solo tu nombre y, si pides envío, una dirección o punto de referencia. No pedimos ni guardamos datos de tarjetas ni de cuentas bancarias.</p>
-    <h3>Para qué</h3><p>Para armar tu pedido y enviárselo por WhatsApp al negocio que escogiste. No vendemos ni compartimos tus datos con nadie más.</p>
-    <h3>Tus derechos</h3><p>Puedes conocer, corregir o pedir que se borren tus datos, y retirar tu autorización, escribiendo al canal de contacto de Pide en Guacarí.</p>`},
-  terminos:{t:"Términos de uso", h:`
-    <p>Pide en Guacarí es una vitrina: muestra los negocios de Guacarí y te ayuda a enviarles tu pedido.</p>
-    <ul><li>Cada negocio es responsable de sus productos, precios, calidad, higiene, tiempos y entregas.</li>
-    <li>El pago se hace directamente al negocio. Pide en Guacarí no recibe ni administra pagos de los clientes.</li>
-    <li>Los precios pueden cambiar; el negocio confirma el total al recibir tu pedido.</li>
-    <li>La venta de bebidas alcohólicas es solo para mayores de 18 años. El negocio puede pedir el documento al entregar.</li>
-    <li>Los espacios "Destacado" pueden ser pagados por los negocios.</li>
-    <li>Cualquier reclamo sobre un pedido se resuelve con el negocio. Podemos ayudarte a comunicarte con él.</li></ul>`}
+    <h3>Qué datos pedimos</h3><p>Para armar tu pedido escribes tu nombre y, si pides domicilio, una dirección o punto de referencia. Esos datos van dentro del mensaje de WhatsApp que tú le envías al negocio. <b>Pide en Guacarí no los guarda.</b> Tampoco pedimos ni guardamos datos de tarjetas ni de cuentas bancarias.</p>
+    <h3>Estadísticas anónimas</h3><p>Para saber qué es lo más pedido y mostrarlo en la página, guardamos de forma anónima qué productos se piden y se consultan, en qué negocio y cuándo. Esa información no incluye tu nombre, teléfono ni dirección.</p>
+    <h3>Para qué</h3><p>Para que tu pedido llegue al negocio que escogiste y para mejorar la página. No vendemos ni compartimos tus datos.</p>
+    <h3>Tus derechos</h3><p>Puedes conocer, corregir o pedir que se borren tus datos, y retirar tu autorización, escribiendo al WhatsApp de Pide en Guacarí: 324 773 4927.</p>`},
+  terminos:{t:"Términos y condiciones de uso", h:`
+    <p>Al usar Pide en Guacarí aceptas estas condiciones.</p>
+    <h3>Qué es Pide en Guacarí</h3><p>Es una vitrina digital e intermediario: muestra los negocios de Guacarí con sus menús, precios y promociones, y te ayuda a enviarles tu pedido por WhatsApp. <b>Pide en Guacarí no vende, no prepara, no transporta ni entrega productos.</b></p>
+    <h3>Responsabilidad de cada negocio</h3><ul><li>Cada negocio es el único responsable de sus productos, precios, calidad, higiene, permisos, tiempos y domicilios.</li><li>Los precios y la disponibilidad pueden cambiar. El negocio confirma el total al recibir tu pedido.</li><li>Cualquier reclamo, cambio o devolución se resuelve directamente con el negocio. Podemos ayudarte a comunicarte con él.</li></ul>
+    <h3>Pagos</h3><p>El pago se hace directamente al negocio (efectivo, Nequi, Daviplata o transferencia). Pide en Guacarí no recibe ni administra el dinero de los pedidos.</p>
+    <h3>Bebidas alcohólicas</h3><p>La venta de bebidas alcohólicas es solo para mayores de 18 años. El negocio puede pedir el documento al entregar y debe cumplir los horarios y permisos del municipio.</p>
+    <h3>Publicidad</h3><p>Los espacios "Destacado", "Promociones de la semana" y "Negocio de la semana" pueden ser pagados por los negocios.</p>
+    <h3>Uso de la página</h3><p>No se permite usar la página para enviar pedidos falsos ni para copiar su contenido. Podemos actualizar estos términos; la versión vigente es la que aparece aquí.</p>`}
 };
 
 function route(){
   const h = decodeURIComponent(location.hash.slice(1));
   const neg = findNeg(h);
-  if (neg){ actual = neg; clearInterval(adTimer); $("home").hidden = true; $("negocio").hidden = false; renderNeg(neg); scrollTo(0,0); }
+  if (neg){ if (actual !== neg) registrar({tipo:"negocio", neg:neg.id}); actual = neg; clearInterval(adTimer); $("home").hidden = true; $("negocio").hidden = false; renderNeg(neg); scrollTo(0,0); }
   else { actual = null; $("negocio").hidden = true; $("home").hidden = false; renderHome(); if (h){ const el = $(h); if (el) el.scrollIntoView(); } }
 }
 
@@ -821,7 +888,8 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button,a,[data-ver]"); if (!t) return;
   const d = t.dataset;
   if (d.antojo){ antojo = antojo===d.antojo ? null : d.antojo; busqueda = ""; $("q").value = ""; renderChips(); renderRes(); if (antojo) $("resultados").scrollIntoView({behavior: calm ? "auto" : "smooth", block:"start"}); }
-  else if (d.tipo !== undefined){ tipoNeg = d.tipo || null; renderBiz(); }
+  else if (d.tipo !== undefined){ tipoNeg = d.tipo || null; subNeg = null; renderBiz(); }
+  else if (d.sub2 !== undefined){ subNeg = d.sub2 || null; renderBiz(); }
   else if (d.unirse){ abrirAdmin(`Hola, tengo un negocio de ${d.unirse} en Guacarí y quiero aparecer en Pide en Guacarí.`, "¡Únete!"); }
   else if (t.id==="clearSearch"){ antojo = null; busqueda = ""; $("q").value = ""; renderChips(); renderRes(); }
   else if (d.pauta){ abrirAdmin("Hola, quiero pautar mi negocio en Pide en Guacarí (promoción o negocio de la semana).", "¡Pauta con nosotros!"); }
@@ -837,8 +905,9 @@ document.addEventListener("click", e => {
   else if (d.rail){ const r = $("rail"); r.scrollBy({left: (+d.rail) * r.clientWidth * .8, behavior: calm ? "auto" : "smooth"}); }
   else if (d.ads){ irAd(adIx + (+d.ads)); autoAds(); }
   else if (d.jump){ document.querySelectorAll(".cat").forEach(c => c.classList.toggle("on", c===t)); const el = $(d.jump); if (el){ const y = el.getBoundingClientRect().top + scrollY - 140; scrollTo({top:y, behavior: calm ? "auto" : "smooth"}); } }
-  else if (d.legal){ e.preventDefault(); const L = LEGAL[d.legal]; $("legalTitle").textContent = L.t; $("legalBody").innerHTML = L.h; closeAll(); open("legalSheet"); }
-  else if (t.hasAttribute("data-close")){ closeAll(); }
+  else if (d.legal){ e.preventDefault(); welcomePend = welcomePend || !$("welcomeSheet").hidden; const L = LEGAL[d.legal]; $("legalTitle").textContent = L.t; $("legalBody").innerHTML = L.h; closeAll(); open("legalSheet"); }
+  else if (t.hasAttribute("data-close")){ const vuelve = !$("legalSheet").hidden && t.closest("#legalSheet") && welcomePend; closeAll(); if (vuelve) open("welcomeSheet"); }
+  else if (t.id==="aceptoEntrar"){ try { (($("noMostrar").checked) ? localStorage : sessionStorage).setItem(TERMS_KEY, "1"); } catch(e) {} welcomePend = false; closeAll(); }
   else if (t.id==="backBtn"){ location.hash = ""; }
   else if (t.id==="toHome"){ e.preventDefault(); location.hash = ""; route(); scrollTo(0,0); }
   else if (t.id==="openCart" || t.id==="barBtn"){ renderCart(); open("cartSheet"); }
@@ -846,9 +915,9 @@ document.addEventListener("click", e => {
   else if (d.copy){ navigator.clipboard?.writeText($("sentMsg").textContent).then(() => { t.textContent = "¡Copiado!"; }).catch(() => { t.textContent = "Selecciona y copia el texto"; }); }
   else if (t.id==="clearCart"){ cart = {}; save(); renderBar(); route(); $("orderForm").reset(); $("dirWrap").hidden = true; closeAll(); }
 });
-document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e => { if (e.target === s) closeAll(); }));
+document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e => { if (e.target === s && s.id !== "welcomeSheet"){ const v = s.id==="legalSheet" && welcomePend; closeAll(); if (v) open("welcomeSheet"); } }));
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") closeAll();
+  if (e.key === "Escape" && $("welcomeSheet").hidden){ const v = !$("legalSheet").hidden && welcomePend; closeAll(); if (v) open("welcomeSheet"); }
   if ((e.key === "Enter" || e.key === " ") && document.activeElement && document.activeElement.dataset && document.activeElement.dataset.ver && !/BUTTON|A/.test(document.activeElement.tagName)){ e.preventDefault(); document.activeElement.click(); }
   const box = ["rail","ads"].map($).find(r => r && document.activeElement && r.contains(document.activeElement));
   if (box && (e.key === "ArrowRight" || e.key === "ArrowLeft")){ if (box.id==="ads") irAd(adIx + (e.key==="ArrowRight"?1:-1)); else box.scrollBy({left:(e.key==="ArrowRight"?1:-1)*260, behavior: calm ? "auto" : "smooth"}); }
@@ -858,6 +927,8 @@ $("ads").addEventListener("pointerdown", autoAds);
 $("searchForm").addEventListener("submit", e => { e.preventDefault(); busqueda = $("q").value.trim(); antojo = null; renderChips(); renderRes(); if (busqueda) $("resultados").scrollIntoView({behavior: calm ? "auto" : "smooth"}); });
 $("q").addEventListener("input", () => { busqueda = $("q").value.trim(); if (busqueda) { antojo = null; renderChips(); } renderRes(); });
 $("entrega").addEventListener("change", () => { $("dirWrap").hidden = $("entrega").value === "Recojo en el local"; });
+let envios = {}, welcomePend = false;
+$("sentSheet").addEventListener("click", e => { const a = e.target.closest("[data-enviar]"); if (a && envios[a.dataset.enviar]){ registrar(envios[a.dataset.enviar]); delete envios[a.dataset.enviar]; } });
 $("orderForm").addEventListener("submit", e => {
   e.preventDefault();
   const err = $("err"); err.textContent = "";
@@ -873,13 +944,15 @@ $("orderForm").addEventListener("submit", e => {
   const live = msgs.filter(x => x.neg.whatsapp), demo = msgs.filter(x => !x.neg.whatsapp);
   $("sentInfo").textContent = (live.length ? "Toca el botón de cada negocio para abrir WhatsApp con tu pedido. Allá lo envías y el negocio te confirma." : "")
     + (demo.length ? ` ${demo.map(x => x.neg.nombre).join(", ")} todavía no tiene WhatsApp configurado: así le llegaría el pedido.` : "");
-  $("sentActions").innerHTML = live.map(x => `<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" href="https://wa.me/${esc(x.neg.whatsapp)}?text=${encodeURIComponent(x.m)}" target="_blank" rel="noopener">Enviar a ${esc(x.neg.nombre)}</a>`).join("") + `<button class="btn ghost" type="button" data-copy="1">Copiar mensaje</button><button class="btn ghost" type="button" id="clearCart">Vaciar pedido</button>`;
+  envios = {};
+  live.forEach(x => { const ls = lines.filter(l => l.neg.id===x.neg.id); envios[x.neg.id] = {tipo:"pedido", neg:x.neg.id, entrega:$("entrega").value, items: ls.map(l => ({k:l.v.vid, n:nombreVar(l), q:l.q, p:l.v.p}))}; });
+  $("sentActions").innerHTML = live.map(x => `<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" data-enviar="${esc(x.neg.id)}" href="https://wa.me/${esc(x.neg.whatsapp)}?text=${encodeURIComponent(x.m)}" target="_blank" rel="noopener">Enviar a ${esc(x.neg.nombre)}</a>`).join("") + `<button class="btn ghost" type="button" data-copy="1">Copiar mensaje</button><button class="btn ghost" type="button" id="clearCart">Vaciar pedido</button>`;
   closeAll(); open("sentSheet");
 });
 addEventListener("hashchange", route);
 addEventListener("claude:export", e => e.detail.setRows("#resGrid", PRODUCTOS.flatMap(p => variantes(p.it).map(v => ({Negocio:p.neg.nombre, Categoria:p.cat.cat, Producto:p.it.n + (v.label?` (${v.label})`:""), Descripcion:p.it.d, Precio:cop(v.p)})))));
 
-renderBar(); route();
+renderBar(); route(); iniciarSlides(); cargarTop(); bienvenida();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

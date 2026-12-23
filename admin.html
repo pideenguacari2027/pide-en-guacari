@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Pide en Guacarí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8f1,#1a0f0b);--card:light-dark(#fff,#2a1a14);--ink:light-dark(#2a1408,#fff3ea);--soft:light-dark(#7a5a48,#d8b9a6);--line:light-dark(#f3dccb,#3d2a21);--or:#ff5a1f;--fu:#e6007e;--am:#ffc93c}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.1}
+header{background:var(--or);color:#fff;padding:16px max(16px,4vw);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:24px}header h1 i{font-style:normal;color:var(--am)}
+header .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1100px;margin:0 auto;padding:20px max(16px,4vw) 60px;display:grid;gap:22px}
+.btn{min-height:44px;border:0;border-radius:999px;padding:0 18px;font-weight:800;background:var(--fu);color:#fff;cursor:pointer}
+.btn.w{background:#fff;color:var(--or)}
+.card{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(120,40,0,.1)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.kpi b{display:block;font:700 34px Fredoka,sans-serif;color:var(--or)}
+.kpi span{font-weight:800;color:var(--soft);font-size:14px}
+.aviso{background:var(--am);color:#2a1408;border-radius:18px;padding:14px 18px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--soft)}
+td.n{text-align:right;font-weight:800}
+.scroll{overflow-x:auto}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:70px minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:16px;border-radius:999px;background:var(--fu);min-width:2px}
+.ped{border-bottom:1px dashed var(--line);padding:10px 0}
+.ped small{color:var(--soft);font-weight:700}
+form.login{max-width:420px;margin:40px auto;display:grid;gap:12px}
+input{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.err{color:var(--fu);font-weight:800}
+.nota{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pide en <i>Guacarí</i> · Panel</h1>
+  <div class="sp" id="acciones" hidden>
+    <button class="btn w" type="button" id="notif">Activar avisos</button>
+    <button class="btn" type="button" id="salir">Salir</button>
+  </div>
+</header>
+<main>
+  <form class="login card" id="login">
+    <h2>Entrar al panel</h2>
+    <p class="nota">Solo para el administrador de Pide en Guacarí.</p>
+    <input type="password" id="clave" placeholder="Clave del panel" autocomplete="current-password" aria-label="Clave del panel">
+    <button class="btn" type="submit">Entrar</button>
+    <p class="err" id="err" aria-live="polite"></p>
+  </form>
+
+  <div id="panel" hidden>
+    <div class="aviso" id="nuevos" hidden></div>
+    <div class="kpis" style="margin-top:14px">
+      <div class="card kpi"><span>Pedidos esta semana</span><b id="kSem">0</b></div>
+      <div class="card kpi"><span>Plata movida esta semana</span><b id="kPlataSem">$0</b></div>
+      <div class="card kpi"><span>Pedidos en total</span><b id="kTot">0</b></div>
+      <div class="card kpi"><span>Plata movida en total</span><b id="kPlata">$0</b></div>
+    </div>
+    <p class="nota">"Pedidos" cuenta cada vez que un cliente arma su pedido y toca enviarlo por WhatsApp. La plata es el total aproximado de esos pedidos, según los precios de la página.</p>
+
+    <section class="card" style="margin-top:8px">
+      <h2 style="margin-bottom:10px">Por negocio <span class="nota" id="sem"></span></h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Negocio</th><th>Pedidos semana</th><th>Plata semana</th><th>Pedidos total</th><th>Plata total</th><th>Visitas al perfil</th><th>Productos vistos</th></tr></thead>
+        <tbody id="tNeg"></tbody>
+      </table></div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2 style="margin-bottom:10px">Pedidos por día (últimos 14 días)</h2>
+      <div class="bars" id="dias"></div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2 style="margin-bottom:10px">Lo más pedido y consultado esta semana</h2>
+      <div class="scroll"><table><thead><tr><th>#</th><th>Producto</th><th>Negocio</th><th>Puntos</th></tr></thead><tbody id="tTop"></tbody></table></div>
+      <p class="nota">Cada unidad pedida suma 5 puntos y cada vez que alguien abre el producto suma 1.</p>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <h2 style="margin-bottom:10px">Últimos pedidos</h2>
+      <div id="ultimos"></div>
+    </section>
+  </div>
+</main>
+<script src="datos.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cop = n => "$" + Math.round(n||0).toLocaleString("es-CO");
+const nomProd = clave => { const [n,i] = clave.split("|"); const neg = typeof NEGOCIOS !== "undefined" && NEGOCIOS.find(x => x.id===n); const it = neg && neg.menu.flatMap(c => c.items).find(x => x.id===i); return it ? it.n : clave; };
+const nomNeg = id => (typeof NEGOCIOS !== "undefined" && (NEGOCIOS.find(n => n.id===id)||{}).nombre) || id;
+const negIds = () => (typeof NEGOCIOS !== "undefined" ? NEGOCIOS.map(n => n.id) : []);
+let clave = ""; try { clave = sessionStorage.getItem("pg-clave") || ""; } catch(e) {}
+let timer = null;
+const VISTO = "pg-admin-visto";
+const leerVisto = () => { try { return parseInt(localStorage.getItem(VISTO)) || 0; } catch(e) { return 0; } };
+const guardarVisto = n => { try { localStorage.setItem(VISTO, String(n)); } catch(e) {} };
+
+async function cargar(){
+  const r = await fetch("/api/admin", {headers:{"x-clave":clave}, cache:"no-store"});
+  const d = await r.json().catch(() => ({error:"Respuesta inválida."}));
+  if (!r.ok) throw new Error(d.error || "Error");
+  return d;
+}
+function pintar(d){
+  const sumar = o => Object.values(o||{}).reduce((s,x) => s+x, 0);
+  $("kSem").textContent = sumar(d.pedidosSemana);
+  $("kPlataSem").textContent = cop(sumar(d.plataSemana));
+  $("kTot").textContent = d.total;
+  $("kPlata").textContent = cop(sumar(d.plata));
+  $("sem").textContent = "· semana " + d.semana;
+  const ids = [...new Set([...negIds(), ...Object.keys(d.pedidos||{})])];
+  $("tNeg").innerHTML = ids.map(id => `<tr><td><b>${esc(nomNeg(id))}</b></td><td class="n">${d.pedidosSemana[id]||0}</td><td class="n">${cop(d.plataSemana[id])}</td><td class="n">${d.pedidos[id]||0}</td><td class="n">${cop(d.plata[id])}</td><td class="n">${d.visitasNegocio[id]||0}</td><td class="n">${d.consultasProducto[id]||0}</td></tr>`).join("");
+  const max = Math.max(1, ...d.dias.map(x => sumar(x.porNegocio)));
+  $("dias").innerHTML = d.dias.map(x => { const n = sumar(x.porNegocio); const f = new Date(x.dia+"T12:00:00"); return `<div class="bar"><span>${f.toLocaleDateString("es-CO",{day:"numeric",month:"short"})}</span><i style="width:${n/max*100}%"></i><b>${n}</b></div>`; }).join("");
+  $("tTop").innerHTML = d.top.length ? d.top.map((t,i) => `<tr><td>${i+1}</td><td>${esc(t.nombre===t.clave ? nomProd(t.clave) : t.nombre)}</td><td>${esc(nomNeg(t.clave.split("|")[0]))}</td><td class="n">${t.puntos}</td></tr>`).join("") : `<tr><td colspan="4">Todavía no hay datos esta semana.</td></tr>`;
+  $("ultimos").innerHTML = d.ultimos.length ? d.ultimos.map(p => `<div class="ped"><b>${esc(nomNeg(p.neg))}</b> · ${cop(p.total)} <small>· ${new Date(p.t).toLocaleString("es-CO",{dateStyle:"medium",timeStyle:"short"})} · ${esc(p.entrega||"")}</small><br>${p.items.map(it => `${it.q} x ${esc(it.n)}`).join(", ")}</div>`).join("") : `<p class="nota">Todavía no hay pedidos.</p>`;
+  const visto = leerVisto();
+  const nuevos = d.total - visto;
+  if (visto && nuevos > 0){
+    const porNeg = {};
+    d.ultimos.slice(0, nuevos).forEach(p => porNeg[p.neg] = (porNeg[p.neg]||0)+1);
+    const txt = `🔔 ${nuevos} ${nuevos===1?"pedido nuevo":"pedidos nuevos"} desde tu última visita: ` + Object.entries(porNeg).map(([k,v]) => `${nomNeg(k)} (${v})`).join(", ");
+    $("nuevos").innerHTML = `<span>${esc(txt)}</span><button class="btn" type="button" id="ok">Marcar como visto</button>`;
+    $("nuevos").hidden = false;
+    document.title = `(${nuevos}) Panel Pide en Guacarí`;
+    if ("Notification" in window && Notification.permission === "granted" && !document.hasFocus()) { try { new Notification("Pide en Guacarí", {body: txt}); } catch(e) {} }
+  } else {
+    if (!visto) guardarVisto(d.total);
+    $("nuevos").hidden = true; document.title = "Panel Pide en Guacarí";
+  }
+  $("nuevos").dataset.total = d.total;
+}
+async function entrar(){
+  $("err").textContent = "";
+  try {
+    const d = await cargar();
+    try { sessionStorage.setItem("pg-clave", clave); } catch(e) {}
+    $("login").hidden = true; $("panel").hidden = false; $("acciones").hidden = false;
+    pintar(d);
+    clearInterval(timer);
+    timer = setInterval(() => cargar().then(pintar).catch(() => {}), 60000);
+  } catch(e) {
+    $("err").textContent = e.message;
+    $("login").hidden = false; $("panel").hidden = true;
+  }
+}
+$("login").addEventListener("submit", e => { e.preventDefault(); clave = $("clave").value; entrar(); });
+$("salir").addEventListener("click", () => { try { sessionStorage.removeItem("pg-clave"); } catch(e) {} clave = ""; clearInterval(timer); $("panel").hidden = true; $("acciones").hidden = true; $("login").hidden = false; $("clave").value = ""; });
+$("nuevos").addEventListener("click", e => { if (e.target.id === "ok"){ guardarVisto(parseInt($("nuevos").dataset.total)||0); $("nuevos").hidden = true; document.title = "Panel Pide en Guacarí"; } });
+$("notif").addEventListener("click", async () => {
+  if (!("Notification" in window)) { $("notif").textContent = "Este navegador no permite avisos"; return; }
+  const p = await Notification.requestPermission().catch(() => "denied");
+  $("notif").textContent = p === "granted" ? "Avisos activados" : "Avisos bloqueados";
+});
+if (clave) entrar();
+}
+</script>
+</body>
+</html>
