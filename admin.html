@@ -174,12 +174,13 @@ async function entrar(){
     pintar(d);
     estadoNoti();
     clearInterval(timer);
-    timer = setInterval(() => cargar().then(pintar).catch(() => {}), 60000);
+    timer = setInterval(() => { if (!document.hidden) cargar().then(pintar).catch(() => {}); }, 180000);
   } catch(e) {
     $("err").textContent = e.message;
     $("login").hidden = false; $("panel").hidden = true;
   }
 }
+document.addEventListener("visibilitychange", () => { if (!document.hidden && clave && !$("panel").hidden) cargar().then(pintar).catch(() => {}); });
 $("login").addEventListener("submit", e => { e.preventDefault(); clave = $("clave").value; entrar(); });
 $("salir").addEventListener("click", () => { try { sessionStorage.removeItem("pg-clave"); } catch(e) {} clave = ""; clearInterval(timer); $("panel").hidden = true; $("acciones").hidden = true; $("login").hidden = false; $("clave").value = ""; });
 $("nuevos").addEventListener("click", e => { if (e.target.id === "ok"){ guardarVisto(parseInt($("nuevos").dataset.total)||0); $("nuevos").hidden = true; document.title = "Panel Pide en Guacarí"; } });
