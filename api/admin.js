@@ -2,19 +2,26 @@
 const crypto = require("crypto");
 const { listo, pipeline, hoyCol, semanaCol } = require("./_db");
 
+const CFG = require("./_config");
 function claveOk(dada) {
+  if (!dada) return false;
   const real = process.env.ADMIN_CLAVE || "";
-  if (!real || !dada) return false;
-  const a = crypto.createHash("sha256").update(String(dada)).digest();
-  const b = crypto.createHash("sha256").update(real).digest();
-  return crypto.timingSafeEqual(a, b);
+  if (real) {
+    const a = crypto.createHash("sha256").update(String(dada)).digest();
+    const b = crypto.createHash("sha256").update(real).digest();
+    if (crypto.timingSafeEqual(a, b)) return true;
+  }
+  if (CFG.ADMIN_HUELLA) {
+    const h = crypto.scryptSync(String(dada).slice(0, 200), Buffer.from(CFG.ADMIN_SAL, "hex"), 32, { N: 2 ** 15, r: 8, p: 1, maxmem: 2 ** 26 });
+    return crypto.timingSafeEqual(h, Buffer.from(CFG.ADMIN_HUELLA, "hex"));
+  }
+  return false;
 }
 const obj = arr => { const o = {}; for (let i = 0; i < (arr || []).length; i += 2) o[arr[i]] = Number(arr[i + 1]); return o; };
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Robots-Tag", "noindex");
-  if (!process.env.ADMIN_CLAVE) { res.status(503).json({ error: "Falta crear la clave ADMIN_CLAVE en Vercel." }); return; }
   if (!claveOk(req.headers["x-clave"])) { await new Promise(r => setTimeout(r, 600)); res.status(401).json({ error: "Clave incorrecta." }); return; }
   if (!listo()) { res.status(503).json({ error: "Falta conectar la base de datos en Vercel (Storage)." }); return; }
 

@@ -3,8 +3,8 @@
 const { listo, pipeline, hoyCol, semanaCol, limpio, idOk } = require("./_db");
 
 // Aviso al celular del administrador con la app ntfy (tema secreto en la variable NTFY_TEMA de Vercel).
-async function notificar(a, hoy) {
-  const tema = process.env.NTFY_TEMA;
+async function notificar(a, hoy, temaDb) {
+  const tema = process.env.NTFY_TEMA || temaDb;
   if (!tema || !/^[A-Za-z0-9_-]{8,64}$/.test(tema)) return;
   const nombres = { glampa: "Glampa", galante: "Galante" };
   const neg = nombres[a.neg] || a.neg;
@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
       const entrega = limpio(b.entrega, 30);
       const reg = { t: Date.now(), neg, items, total, entrega };
       aviso = { neg, total, unidades: items.reduce((s, it) => s + it.q, 0), idx: cmds.length };
-      cmds.push(["INCR", `ped:hoy:${dia}`], ["EXPIRE", `ped:hoy:${dia}`, VIDA]);
+      cmds.push(["INCR", `ped:hoy:${dia}`], ["EXPIRE", `ped:hoy:${dia}`, VIDA], ["GET", "cfg:ntfy"]);
       cmds.push(
         ["LPUSH", "ped:lista", JSON.stringify(reg)], ["LTRIM", "ped:lista", 0, 999],
         ["INCR", "ped:total"],
@@ -70,7 +70,7 @@ module.exports = async (req, res) => {
     } else { res.status(400).json({ ok: false }); return; }
 
     const r = await pipeline(cmds);
-    if (aviso) await notificar(aviso, r[aviso.idx]);
+    if (aviso) await notificar(aviso, r[aviso.idx], r[aviso.idx + 2]);
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(500).json({ ok: false });
