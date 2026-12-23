@@ -2,6 +2,25 @@
 // No guarda nombres, teléfonos ni direcciones de los clientes.
 const { listo, pipeline, hoyCol, semanaCol, limpio, idOk } = require("./_db");
 
+// Aviso al celular del administrador con la app ntfy (tema secreto en la variable NTFY_TEMA de Vercel).
+async function notificar(a, hoy) {
+  const tema = process.env.NTFY_TEMA;
+  if (!tema || !/^[A-Za-z0-9_-]{8,64}$/.test(tema)) return;
+  const nombres = { glampa: "Glampa", galante: "Galante" };
+  const neg = nombres[a.neg] || a.neg;
+  const plata = "$" + Math.round(a.total).toLocaleString("es-CO");
+  const titulo = `Nuevo pedido en ${neg}`;
+  const texto = `${a.unidades} ${a.unidades === 1 ? "producto" : "productos"} por ${plata}. ${hoy === 1 ? "Hoy va 1 pedido" : `Hoy van ${hoy} pedidos`} por Pide en Guacarí.`;
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    await fetch(`https://ntfy.sh/${tema}?title=${encodeURIComponent(titulo)}&tags=shopping_cart&click=${encodeURIComponent("https://pide-en-guacari.vercel.app/admin.html")}`, {
+      method: "POST", body: texto, signal: ctrl.signal
+    });
+  } catch (e) { /* si falla el aviso, el pedido igual queda guardado */ }
+  clearTimeout(t);
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") { res.status(405).json({ ok: false }); return; }
   if (!listo()) { res.status(503).json({ ok: false, error: "sin base de datos" }); return; }
@@ -19,6 +38,7 @@ module.exports = async (req, res) => {
     if (n > 40) { res.status(429).json({ ok: false }); return; }
 
     const cmds = [];
+    let aviso = null;
     if (b.tipo === "pedido") {
       const items = (Array.isArray(b.items) ? b.items : []).slice(0, 40)
         .filter(it => it && idOk(it.k))
@@ -27,6 +47,8 @@ module.exports = async (req, res) => {
       const total = items.reduce((s, it) => s + it.q * it.p, 0);
       const entrega = limpio(b.entrega, 30);
       const reg = { t: Date.now(), neg, items, total, entrega };
+      aviso = { neg, total, unidades: items.reduce((s, it) => s + it.q, 0), idx: cmds.length };
+      cmds.push(["INCR", `ped:hoy:${dia}`], ["EXPIRE", `ped:hoy:${dia}`, VIDA]);
       cmds.push(
         ["LPUSH", "ped:lista", JSON.stringify(reg)], ["LTRIM", "ped:lista", 0, 999],
         ["INCR", "ped:total"],
@@ -47,7 +69,8 @@ module.exports = async (req, res) => {
       cmds.push(["HINCRBY", `vis:neg:${sem}`, neg, 1], ["EXPIRE", `vis:neg:${sem}`, VIDA]);
     } else { res.status(400).json({ ok: false }); return; }
 
-    await pipeline(cmds);
+    const r = await pipeline(cmds);
+    if (aviso) await notificar(aviso, r[aviso.idx]);
     res.status(200).json({ ok: true });
   } catch (e) {
     res.status(500).json({ ok: false });
