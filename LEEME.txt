@@ -1,0 +1,57 @@
+PIDE EN GUACARÍ: CÓMO PONER LA PÁGINA EN INTERNET
+=================================================
+
+Qué hay en esta carpeta
+-----------------------
+- index.html  : la página (diseño y funcionamiento). Normalmente no hay que tocarla.
+- datos.js    : los negocios, sus menús, precios, horarios, WhatsApp y destacados.
+                Es el archivo que se edita para agregar o cambiar negocios.
+- img/        : las fotos y los logos.
+- LEEME.txt   : estas instrucciones.
+
+PASO 1. Subir la página (gratis, unos 5 minutos)
+------------------------------------------------
+1. Descomprime este archivo .zip en tu computador. Te queda la carpeta "pide-en-guacari".
+2. Entra a https://app.netlify.com/drop desde el navegador del computador.
+3. Crea una cuenta gratuita (puedes entrar con tu correo de Google).
+   Importante: si subes la página sin cuenta, se borra al cabo de una hora.
+4. Arrastra la carpeta "pide-en-guacari" completa al recuadro que dice que sueltes la carpeta.
+5. En segundos te da una dirección terminada en ".netlify.app". Esa ya es tu página en internet:
+   ábrela en el celular y pruébala.
+6. En la configuración del sitio puedes cambiar ese nombre, por ejemplo: pideenguacari.netlify.app
+
+PASO 2. Poner tu propio dominio (pideenguacari.com)
+---------------------------------------------------
+1. Revisa que el dominio esté libre y cómpralo. Netlify también vende dominios desde su panel,
+   y así queda conectado automáticamente.
+2. Si lo compras en otra empresa: en Netlify entra a tu sitio > Domain management >
+   Add a domain, escribe pideenguacari.com y sigue los pasos que te muestra para apuntar
+   el dominio a Netlify.
+3. El candado de seguridad (https) se activa solo y gratis. A veces tarda unas horas.
+
+PASO 3. Actualizar la página cuando cambies algo
+------------------------------------------------
+1. Cambia los archivos (por ejemplo datos.js o agrega fotos en img/).
+2. En Netlify entra a tu sitio > Deploys y arrastra otra vez la carpeta completa
+   al recuadro de abajo. La dirección sigue siendo la misma.
+
+Cómo agregar o cambiar un negocio en datos.js
+---------------------------------------------
+- Ábrelo con un editor de texto (en Windows, el Bloc de notas sirve; mejor si es
+  Visual Studio Code, que es gratis).
+- Cada negocio es un bloque que empieza con { id:"..." y trae: nombre, subtítulo,
+  WhatsApp (con 57 adelante, sin espacios), dirección, horario, si hace envíos, logo,
+  portada, galería de fotos, promoción y el menú por secciones.
+- Para un producto con tamaños usa opts, por ejemplo:
+    opts:[["Pequeña",18000],["Mediana",28000]]
+- Los precios van sin puntos: 18000, no 18.000.
+- Pon las fotos en la carpeta img/ y escribe su nombre, por ejemplo img:"img/mi-foto.webp".
+- Si algo deja de verse después de un cambio, casi siempre es una coma o unas comillas
+  que faltan. Lo más fácil es pedirle a Claude que haga el cambio por ti.
+- ADMIN_WHATSAPP (arriba del archivo) es tu número, para el botón "Quiero unirme".
+
+Antes de mostrarla al público
+-----------------------------
+- Que cada dueño de negocio revise su página y dé su visto bueno (fotos, precios, horario).
+- Pon tu WhatsApp en ADMIN_WHATSAPP.
+- Haz que un abogado revise la política de datos y los términos de uso.
