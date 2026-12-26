@@ -914,8 +914,20 @@ function buildMsg(neg, ls){
   if (dom){ m += `\nDirección: ${$("direccion").value.trim()}`; m += `\nCelular: ${$("celular").value.trim()}`; }
   let pago = `\nPago: ${$("pago").value}`;
   const con = plata($("conCuanto").value);
-  if ($("pago").value === "Efectivo" && con) pago += ` · paga con ${cop(con)}` + (con >= total ? ` (vueltas: ${cop(con - total)})` : "");
+  const efectivo = $("pago").value === "Efectivo";
+  if (efectivo && con) pago += ` · paga con ${cop(con)}` + (con >= total ? ` (vueltas: ${cop(con - total)})` : "");
   m += pago;
+  if (pide){
+    if (efectivo && con > total){
+      const vueltas = con - total;
+      m += `\n\n💵 *Vueltas para el domiciliario:* entrégale ${cop(vueltas)} cuando recoja el pedido, para que le dé las vueltas al cliente.`;
+      m += `\nAl regresar, el domiciliario te entrega ${cop(sub + vueltas)} (productos ${cop(sub)} + las vueltas ${cop(vueltas)}).`;
+    } else if (efectivo){
+      m += `\n\n💵 El cliente paga en efectivo al domiciliario. Al regresar, el domiciliario te entrega ${cop(sub)} de los productos.`;
+    } else {
+      m += `\n\n💳 El cliente te paga los productos por ${$("pago").value}. Confirma el pago antes de entregar el pedido al domiciliario.` + (d.costo ? ` El domiciliario le cobra solo el domicilio (${cop(d.costo)}).` : "");
+    }
+  }
   if ($("nota").value.trim()) m += `\nNota: ${$("nota").value.trim()}`;
   m += pide ? `\n\nPor favor confírmame que recibiste el pedido. ¡Gracias!` : `\n\nPor favor confírmame el total y el tiempo de entrega. ¡Gracias!`;
   return m;

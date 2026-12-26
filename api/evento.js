@@ -16,7 +16,15 @@ function mensaje(a, hoy) {
     const total = a.total + d.costo;
     let t = `${d.nombre} · ${d.dir} · Cel ${d.cel} · ${a.unidades} ${a.unidades === 1 ? "producto" : "productos"}: ${plata}`;
     t += d.costo ? ` + domicilio ${cop(d.costo)} = ${cop(total)}` : " · domicilio incluido en el plan";
-    t += ` · Pago: ${d.pago}${d.paga ? `, paga con ${cop(d.paga)}${d.paga >= total ? ` (vueltas ${cop(d.paga - total)})` : ""}` : ""}`;
+    t += ` · Pago: ${d.pago}${d.paga ? `, paga con ${cop(d.paga)}` : ""}`;
+    if (d.pago === "Efectivo" && d.paga > total) {
+      const v = d.paga - total;
+      t += ` · Pide en ${neg} ${cop(v)} de vueltas · Cobra ${cop(d.paga)} · Le devuelves a ${neg} ${cop(a.total + v)}${d.costo ? ` · Tu domicilio: ${cop(d.costo)}` : ""}`;
+    } else if (d.pago === "Efectivo") {
+      t += ` · Cobra ${cop(total)} · Le das a ${neg} ${cop(a.total)}${d.costo ? ` · Tu domicilio: ${cop(d.costo)}` : ""}`;
+    } else {
+      t += ` · Los productos se pagan al negocio${d.costo ? ` · Tú cobras solo el domicilio: ${cop(d.costo)}` : ""}`;
+    }
     t += `. ${hoyTxt(hoy, "pedido")}.`;
     return { titulo: `🛵 Tienes un domicilio de ${neg}`, texto: t };
   }
