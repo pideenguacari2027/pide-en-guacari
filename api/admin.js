@@ -34,6 +34,7 @@ module.exports = async (req, res) => {
       ["HGETALL", `vis:neg:${sem}`], ["HGETALL", `vis:prod:${sem}`],
       ["ZREVRANGE", `top:${sem}`, 0, 9, "WITHSCORES"], ["HGETALL", "nombres"],
       ["LRANGE", "ped:lista", 0, 49],
+      ["HGETALL", `dom:mes:${hoyCol().slice(0, 7)}`], ["GET", `mand:mes:${hoyCol().slice(0, 7)}`],
       ...dias.map(d => ["HGETALL", `ped:dia:${d}`])
     ];
     const r = await pipeline(cmds);
@@ -48,7 +49,9 @@ module.exports = async (req, res) => {
       visitasNegocio: obj(r[5]), consultasProducto: obj(r[6]),
       top,
       ultimos: (r[9] || []).map(s => { try { return JSON.parse(s); } catch { return null; } }).filter(Boolean),
-      dias: dias.map((d, i) => ({ dia: d, porNegocio: obj(r[10 + i]) }))
+      mes: hoyCol().slice(0, 7),
+      domiciliosMes: obj(r[10]), mandadosMes: Number(r[11] || 0),
+      dias: dias.map((d, i) => ({ dia: d, porNegocio: obj(r[12 + i]) }))
     });
   } catch (e) {
     res.status(500).json({ error: "No se pudo leer la base de datos." });

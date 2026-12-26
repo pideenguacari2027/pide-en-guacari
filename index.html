@@ -39,6 +39,8 @@ header.top{position:sticky;top:0;z-index:40;background:var(--or);color:#fff;box-
 header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
 .logo b{font-family:Fredoka,sans-serif;font-size:24px;font-weight:700;letter-spacing:-.3px}
+.logo b{white-space:nowrap;font-size:clamp(19px,5.2vw,24px)}
+@media(max-width:420px){.cartbtn>span:not(.badge){display:none}.cartbtn{padding:0 14px}}
 .logo b i{font-style:normal;color:var(--am)}
 .cartbtn{margin-left:auto;position:relative;display:flex;align-items:center;gap:8px;background:#fff;color:var(--or);border:0;border-radius:999px;min-height:46px;padding:0 18px;font-weight:800;transition:transform .15s}
 .cartbtn:active{transform:scale(.94)}
@@ -76,6 +78,10 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .search{display:flex;gap:6px;background:#fff;border-radius:999px;padding:6px 6px 6px 18px;max-width:500px;box-shadow:0 10px 30px rgba(120,20,0,.3)}
 .search input{flex:1;border:0;outline:0;font-size:16px;color:#2a1408;background:transparent;min-height:44px}
 .stack{position:relative;height:clamp(300px,38vw,420px)}
+.mandado{margin-top:14px;display:flex;align-items:center;gap:12px;background:#2a1408;color:#fff;border:0;border-radius:20px;padding:10px 18px 10px 14px;min-height:56px;text-align:left;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .15s}
+.mandado:hover{transform:translateY(-2px)}.mandado:active{transform:translateY(2px)}
+.mandado svg{color:var(--am);flex:none}
+.mandado b{display:block;font-size:17px}.mandado small{display:block;font-size:13px;opacity:.85;font-weight:600}
 .stack figure{position:absolute;margin:0;border-radius:26px;overflow:hidden;border:6px solid #fff;box-shadow:0 18px 40px rgba(90,20,0,.35);background:#fff;transition:transform .35s}
 .stack figure img{display:block;width:100%;height:100%;object-fit:cover}
 .stack figcaption{position:absolute;left:10px;bottom:10px;background:#fff;color:#2a1408;font-weight:800;border-radius:999px;padding:4px 12px;font-size:14px}
@@ -101,6 +107,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
         <input id="q" type="search" placeholder="Busca un negocio o un antojo: Galante, pizza…" aria-label="Buscar un negocio o un antojo">
         <button class="btn" type="submit">Buscar</button>
       </form>
+      <button class="mandado" type="button" id="mandadoBtn"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 17h6l2-6h-4l-2 3H6M14 7h3l1.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Pedir un domiciliario</b><small>Mandados, compras y recogidas en Guacarí</small></span></button>
     </div>
     <div class="stack" aria-hidden="true">
       <figure class="a float"><img src="img/gloria.webp" alt=""><figcaption>Burger en Glampa</figcaption></figure>
@@ -181,6 +188,7 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
 .biz .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.55))}
 .biz .ban img.lg{position:relative;z-index:1;width:66px;height:66px;border-radius:18px;border:3px solid #fff;object-fit:cover}
 .biz .ban h3{position:relative;z-index:1;color:#fff;font-size:26px}
+.biz .ban .dest{position:absolute;top:10px;right:10px;z-index:2;background:var(--am);color:#2a1408;font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px}
 .biz .bd{padding:12px 16px 16px;display:grid;gap:8px}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:light-dark(#ffe9d9,#3d2416);color:var(--or)}
@@ -362,6 +370,7 @@ footer button{background:none;border:0;color:var(--am);font-weight:800;min-heigh
 <footer>
   <div class="wrap">
     <span class="f" style="font-size:20px">Pide en <span style="color:var(--am)">Guacarí</span></span>
+    <button type="button" id="mandadoBtn2">Pedir un domiciliario</button>
     <button type="button" data-legal="privacidad">Política de datos</button>
     <button type="button" data-legal="terminos">Términos de uso</button>
     <span style="opacity:.7;font-size:13px">Guacarí, Valle del Cauca</span>
@@ -426,12 +435,14 @@ footer button{background:none;border:0;color:var(--am);font-weight:800;min-heigh
 .line img,.line .ph0{width:52px;height:52px;border-radius:14px;object-fit:cover}
 .total{display:flex;justify-content:space-between;font:700 22px Fredoka,sans-serif;margin:16px 0}
 label{display:grid;gap:4px;font-weight:800;font-size:15px;margin-top:12px}
-input[type=text],select,textarea{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink)}
-input[type=text]:focus,select:focus,textarea:focus{border-color:var(--or);outline:0}
+input[type=text],input[type=tel],select,textarea{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink)}
+input[type=text]:focus,input[type=tel]:focus,select:focus,textarea:focus{border-color:var(--or);outline:0}
 textarea{min-height:70px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:600}
 .check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--fu)}
 .err{color:var(--fu);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.dominfo{margin-top:10px;background:light-dark(#fff3e6,#3a2418);border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:700;font-size:15px;display:grid;gap:6px}
+.dominfo b{color:var(--or)}
 pre.msg{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:14px;font:15px/1.5 Nunito,system-ui,sans-serif;border:2px dashed var(--line)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .legal h3{font-size:19px;margin:14px 0 4px}
@@ -489,6 +500,32 @@ pre.msg{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:1
   </div>
 </div>
 
+<div class="sheet" id="mandadoSheet" hidden role="dialog" aria-modal="true" aria-labelledby="manTitle">
+  <div class="panel">
+    <button class="close" type="button" data-close aria-label="Cerrar">×</button>
+    <h2 id="manTitle">Pedir un domiciliario</h2>
+    <p style="margin:0 0 6px;font-weight:700">Te enviamos un domiciliario de Pide en Guacarí para tu mandado. El valor depende del recorrido y te lo confirmamos por WhatsApp antes de salir.</p>
+    <form id="mandadoForm" novalidate>
+      <label>¿Qué necesitas?
+        <select id="mServicio"><option>Recoger un pedido</option><option>Realizar una compra</option><option>Llevar un paquete o documento</option><option>Otro mandado</option></select>
+      </label>
+      <label>¿Dónde recogemos?<input type="text" id="mDesde" placeholder="Ej.: Droguería del parque"></label>
+      <label>¿A dónde lo llevamos?<input type="text" id="mHasta" autocomplete="street-address" placeholder="Ej.: Barrio El Centro, Cra 5 # 3-20"></label>
+      <label>Cuéntanos más (opcional)<textarea id="mDetalle" placeholder="Ej.: comprar 2 pacas de agua y una libra de arroz"></textarea></label>
+      <label>Tu nombre<input type="text" id="mNombre" autocomplete="name"></label>
+      <label>Tu celular<input type="tel" id="mCel" autocomplete="tel" inputmode="tel" placeholder="Ej.: 310 123 4567"></label>
+      <label>¿Cómo vas a pagar?
+        <select id="mPago"><option>Efectivo</option><option>Nequi</option><option>Daviplata</option><option>Transferencia</option></select>
+      </label>
+      <label id="mConWrap">¿Con cuánto vas a pagar? (opcional, para llevarte las vueltas)<input type="text" id="mConCuanto" inputmode="numeric" placeholder="Ej.: 20000"></label>
+      <label class="check"><input type="checkbox" id="mAcepto"><span>Acepto que mis datos se usen para coordinar el domicilio, según la <a href="#" data-legal="privacidad">política de datos</a>.</span></label>
+      <p class="err" id="mErr" aria-live="polite"></p>
+      <button class="btn" type="submit" style="width:100%">Solicitar domiciliario por WhatsApp</button>
+      <p class="small">Si el mandado incluye una compra, el dinero de la compra lo pagas aparte, al recibir.</p>
+    </form>
+  </div>
+</div>
+
 <div class="sheet" id="cartSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="panel">
     <button class="close" type="button" data-close aria-label="Cerrar">×</button>
@@ -497,12 +534,15 @@ pre.msg{white-space:pre-wrap;background:var(--card);border-radius:16px;padding:1
     <form id="orderForm" novalidate>
       <label>Tu nombre<input type="text" id="nombre" autocomplete="name"></label>
       <label>¿Cómo lo recibes?
-        <select id="entrega"><option value="Recojo en el local">Recojo en el local</option><option value="Que el negocio me lo lleve">Que el negocio me lo lleve (si hace envíos)</option></select>
+        <select id="entrega"><option value="Recojo en el local">Recojo en el local</option><option value="Domicilio">Domicilio</option></select>
       </label>
-      <label id="dirWrap" hidden>Dirección o punto de referencia<input type="text" id="direccion" autocomplete="street-address"></label>
+      <div id="domInfo" class="dominfo" hidden></div>
+      <label id="dirWrap" hidden>Dirección o punto de referencia<input type="text" id="direccion" autocomplete="street-address" placeholder="Ej.: Barrio El Centro, Cra 5 # 3-20"></label>
+      <label id="celWrap" hidden>Tu celular (para el domiciliario)<input type="tel" id="celular" autocomplete="tel" inputmode="tel" placeholder="Ej.: 310 123 4567"></label>
       <label>¿Cómo vas a pagar?
         <select id="pago"><option>Nequi</option><option>Daviplata</option><option>Transferencia</option><option>Efectivo</option></select>
       </label>
+      <label id="conWrap" hidden>¿Con cuánto vas a pagar? (para llevarte las vueltas)<input type="text" id="conCuanto" inputmode="numeric" placeholder="Ej.: 50000"></label>
       <label>Nota para el negocio (opcional)<textarea id="nota" placeholder="Ej.: sin cebolla, salsa aparte"></textarea></label>
       <label class="check" id="mayorWrap" hidden><input type="checkbox" id="mayor"><span>Confirmo que soy mayor de 18 años (tu pedido tiene bebidas alcohólicas).</span></label>
       <label class="check"><input type="checkbox" id="acepto"><span>Acepto que mi nombre y mi pedido se envíen al negocio, según la <a href="#" data-legal="privacidad">política de datos</a>.</span></label>
@@ -566,7 +606,7 @@ function rnd(seed){ let t = seed >>> 0; return () => { t += 0x6D2B79F5; let r = 
 function mezclar(arr, salt){ const a = arr.slice(), r = rnd(hoyKey + (salt||0)); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(r()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 function intercalar(listas){ const out = []; const ls = listas.map(l => l.slice()); while (ls.some(l => l.length)) ls.forEach(l => { if (l.length) out.push(l.shift()); }); return out; }
 
-const ORDEN = mezclar(NEGOCIOS, 1);
+const ORDEN = [...mezclar(NEGOCIOS.filter(n => n.destacado), 5), ...mezclar(NEGOCIOS.filter(n => !n.destacado), 1)];
 const findNeg = id => NEGOCIOS.find(n => n.id === id);
 const variantes = it => it.opts ? it.opts.map(([l,p],k) => ({vid:`${it.id}~${k}`, label:l, p})) : [{vid:it.id, label:"", p:it.p}];
 const desde = it => Math.min(...variantes(it).map(v => v.p));
@@ -612,7 +652,7 @@ let adIx = 0, adTimer;
 const ADS = mezclar(PUBLICIDAD, 2);
 function renderAds(){
   $("ads").innerHTML = ADS.map((a,i) => { const n = findNeg(a.neg); return `<button class="ad" type="button" data-go="${esc(n.id)}" style="--adc:${esc(n.color)}" aria-label="${esc(a.t)} en ${esc(n.nombre)}">
-    <img class="bg" src="${esc(a.img)}" alt=""><span class="tagad">Destacado</span>
+    <img class="bg" src="${esc(a.img)}" alt=""><span class="tagad">${a.ejemplo ? "Espacio de ejemplo" : "Destacado"}</span>
     <span class="who">${n.logo?`<img src="${esc(n.logo)}" alt="">`:""}${esc(n.nombre)}</span><h3>${esc(a.t)}</h3><span style="font-weight:700">${esc(a.d)}</span><span class="go">Ver menú →</span></button>`; }).join("");
   $("adDots").innerHTML = ADS.map((_,i) => `<i class="${i===adIx?"on":""}"></i>`).join("");
 }
@@ -655,7 +695,7 @@ function renderRes(){
 }
 function bizCard(n){
   return `<button class="biz" type="button" data-go="${esc(n.id)}">
-    <div class="ban" style="background:${esc(n.color)}">${n.portada?`<img class="bg" src="${esc(n.portada)}" alt="">`:""}${n.logo?`<img class="lg" src="${esc(n.logo)}" alt="">`:""}<h3>${esc(n.nombre)}</h3></div>
+    <div class="ban" style="background:${esc(n.color)}">${n.portada?`<img class="bg" src="${esc(n.portada)}" alt="">`:""}${n.destacado?`<span class="dest">★ Destacado</span>`:""}${n.logo?`<img class="lg" src="${esc(n.logo)}" alt="">`:""}<h3>${esc(n.nombre)}</h3></div>
     <div class="bd"><span style="font-weight:800;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${esc(n.subtitulo||"")}${estado(n)}</span><div class="pills">${(n.tags||[]).map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>${n.promo?`<span class="pill fu" style="justify-self:start">${esc(n.promo)}</span>`:""}<span class="small">${esc(n.direccion)}</span></div></button>`;
 }
 const semanaN = (() => { const d = new Date(), y0 = new Date(d.getFullYear(),0,1); return Math.floor((d - y0) / 604800000); })();
@@ -830,6 +870,7 @@ function renderCart(){
   if (!lines.length){ $("cartBody").innerHTML = `<p class="empty">Tu pedido está vacío. ¡Ve por un antojo!</p>`; $("orderForm").hidden = true; return; }
   $("orderForm").hidden = false;
   $("mayorWrap").hidden = !tieneAlcohol();
+  setTimeout(actualizarEntrega, 0);
   const negs = [...new Set(lines.map(l => l.neg.id))];
   $("cartBody").innerHTML = negs.map(nid => {
     const neg = findNeg(nid), ls = lines.filter(l => l.neg.id===nid);
@@ -837,17 +878,46 @@ function renderCart(){
   }).join("") + `<div class="total"><span>Total aproximado</span><span style="color:var(--or)">${cop(lines.reduce((s,l)=>s+l.q*l.v.p,0))}</span></div>` +
   (negs.length>1 ? `<p class="small" style="font-weight:700">Tu pedido tiene productos de ${negs.length} negocios: se arma un mensaje para cada uno.</p>` : "");
 }
+const CFG_DOM = typeof DOMICILIOS !== "undefined" ? DOMICILIOS : {tarifa:3500, minutos:40};
+function domDe(neg){
+  if (neg.domicilio === "pide") return {por:"pide", costo: neg.plan === "domicilios" ? 0 : CFG_DOM.tarifa, min: CFG_DOM.minutos};
+  if (neg.envio === false) return {por:"no"};
+  return {por:"negocio"};
+}
+const esDom = () => $("entrega").value === "Domicilio";
+const plata = s => parseInt(String(s||"").replace(/[^0-9]/g,"")) || 0;
+const totalNeg = (neg, ls) => ls.reduce((s,l) => s+l.q*l.v.p, 0) + (esDom() && domDe(neg).por === "pide" ? domDe(neg).costo : 0);
+function actualizarEntrega(){
+  const dom = esDom();
+  $("dirWrap").hidden = !dom; $("celWrap").hidden = !dom;
+  $("conWrap").hidden = $("pago").value !== "Efectivo";
+  const negs = [...new Set(cartLines().map(l => l.neg.id))].map(findNeg);
+  if (!dom || !negs.length){ $("domInfo").hidden = true; return; }
+  $("domInfo").hidden = false;
+  $("domInfo").innerHTML = negs.map(n => { const d = domDe(n);
+    if (d.por === "pide") return `<span>🛵 <b>${esc(n.nombre)}</b>: lo lleva Pide en Guacarí, llega en unos ${d.min} minutos. Domicilio: <b>${d.costo ? cop(d.costo) : "¡gratis!"}</b></span>`;
+    if (d.por === "no") return `<span><b>${esc(n.nombre)}</b> no hace domicilios: este pedido es para recoger.</span>`;
+    return `<span>🛵 <b>${esc(n.nombre)}</b> hace su propio domicilio y te confirma el valor y el tiempo.</span>`; }).join("");
+}
 function buildMsg(neg, ls){
-  const total = ls.reduce((s,l) => s+l.q*l.v.p, 0);
+  const sub = ls.reduce((s,l) => s+l.q*l.v.p, 0);
+  const d = domDe(neg), dom = esDom() && d.por !== "no", pide = dom && d.por === "pide";
+  const total = sub + (pide ? d.costo : 0);
   let m = `¡Hola ${neg.nombre}! 👋 Te hicieron un pedido por *Pide en Guacarí* 🧡\n\n*Pedido:*\n`;
   m += ls.map(l => `• ${l.q} x ${nombreVar(l)} (${cop(l.v.p*l.q)})`).join("\n");
-  m += `\n\n*Total aproximado:* ${cop(total)}`;
+  m += `\n\n*Productos:* ${cop(sub)}`;
+  if (pide) m += `\n*Domicilio:* ${d.costo ? cop(d.costo) : "gratis (plan del negocio)"}\n*Total:* ${cop(total)}`;
   m += `\nNombre: ${$("nombre").value.trim()}`;
-  m += `\nEntrega: ${$("entrega").value}`;
-  if ($("entrega").value !== "Recojo en el local") m += `\nDirección: ${$("direccion").value.trim()}`;
-  m += `\nPago: ${$("pago").value}`;
+  if (pide) m += `\n🛵 *Domicilio por Pide en Guacarí* (unos ${d.min} min). Ten el pedido listo para que lo recoja el domiciliario.`;
+  else if (dom) m += `\nEntrega: Domicilio (lo hace el negocio)`;
+  else m += `\nEntrega: Recojo en el local`;
+  if (dom){ m += `\nDirección: ${$("direccion").value.trim()}`; m += `\nCelular: ${$("celular").value.trim()}`; }
+  let pago = `\nPago: ${$("pago").value}`;
+  const con = plata($("conCuanto").value);
+  if ($("pago").value === "Efectivo" && con) pago += ` · paga con ${cop(con)}` + (con >= total ? ` (vueltas: ${cop(con - total)})` : "");
+  m += pago;
   if ($("nota").value.trim()) m += `\nNota: ${$("nota").value.trim()}`;
-  m += `\n\nPor favor confírmame el total y el tiempo de entrega. ¡Gracias!`;
+  m += pide ? `\n\nPor favor confírmame que recibiste el pedido. ¡Gracias!` : `\n\nPor favor confírmame el total y el tiempo de entrega. ¡Gracias!`;
   return m;
 }
 function abrirAdmin(txt, titulo){
@@ -863,7 +933,8 @@ function closeAll(){ document.querySelectorAll(".sheet").forEach(s => s.hidden =
 const LEGAL = {
   privacidad:{t:"Política de tratamiento de datos", h:`
     <p>Pide en Guacarí trata los datos personales según la Ley 1581 de 2012 de Colombia (Habeas Data).</p>
-    <h3>Qué datos pedimos</h3><p>Para armar tu pedido escribes tu nombre y, si pides domicilio, una dirección o punto de referencia. Esos datos van dentro del mensaje de WhatsApp que tú le envías al negocio. <b>Pide en Guacarí no los guarda.</b> Tampoco pedimos ni guardamos datos de tarjetas ni de cuentas bancarias.</p>
+    <h3>Qué datos pedimos</h3><p>Para armar tu pedido escribes tu nombre y, si pides domicilio, una dirección o punto de referencia y tu celular. Esos datos van dentro del mensaje de WhatsApp que tú le envías al negocio. No pedimos ni guardamos datos de tarjetas ni de cuentas bancarias.</p>
+    <h3>Domicilios y mandados de Pide en Guacarí</h3><p>Cuando el domicilio lo lleva Pide en Guacarí, o cuando pides un domiciliario para un mandado, tu nombre, dirección, celular, el pedido y la forma de pago también se le envían al administrador de Pide en Guacarí, solo para coordinar la entrega. <b>Esos datos no se guardan en nuestra base de datos.</b></p>
     <h3>Estadísticas anónimas</h3><p>Para saber qué es lo más pedido y mostrarlo en la página, guardamos de forma anónima qué productos se piden y se consultan, en qué negocio y cuándo. Esa información no incluye tu nombre, teléfono ni dirección.</p>
     <h3>Para qué</h3><p>Para que tu pedido llegue al negocio que escogiste y para mejorar la página. No vendemos ni compartimos tus datos.</p>
     <h3>Tus derechos</h3><p>Puedes conocer, corregir o pedir que se borren tus datos, y retirar tu autorización, escribiendo al WhatsApp de Pide en Guacarí: 324 773 4927.</p>`},
@@ -871,6 +942,7 @@ const LEGAL = {
     <p>Al usar Pide en Guacarí aceptas estas condiciones.</p>
     <h3>Qué es Pide en Guacarí</h3><p>Es una vitrina digital e intermediario: muestra los negocios de Guacarí con sus menús, precios y promociones, y te ayuda a enviarles tu pedido por WhatsApp. <b>Pide en Guacarí no vende, no prepara, no transporta ni entrega productos.</b></p>
     <h3>Responsabilidad de cada negocio</h3><ul><li>Cada negocio es el único responsable de sus productos, precios, calidad, higiene, permisos, tiempos y domicilios.</li><li>Los precios y la disponibilidad pueden cambiar. El negocio confirma el total al recibir tu pedido.</li><li>Cualquier reclamo, cambio o devolución se resuelve directamente con el negocio. Podemos ayudarte a comunicarte con él.</li></ul>
+    <h3>Domicilios y mandados</h3><ul><li>Algunos negocios hacen sus propios domicilios; en otros los lleva Pide en Guacarí. La página te dice cuál aplica antes de enviar el pedido.</li><li>Cuando el domicilio lo lleva Pide en Guacarí, el tiempo de entrega es aproximado (unos 40 minutos) y puede variar por la preparación en el negocio, el clima o la distancia. Pide en Guacarí responde por el transporte; el negocio, por los productos.</li><li>En los mandados, el valor del domicilio se confirma por WhatsApp antes de salir, y las compras que pidas se pagan aparte, al recibir.</li><li>Si pagas en efectivo, indica con cuánto pagas para que el domiciliario lleve las vueltas.</li></ul>
     <h3>Pagos</h3><p>El pago se hace directamente al negocio (efectivo, Nequi, Daviplata o transferencia). Pide en Guacarí no recibe ni administra el dinero de los pedidos.</p>
     <h3>Bebidas alcohólicas</h3><p>La venta de bebidas alcohólicas es solo para mayores de 18 años. El negocio puede pedir el documento al entregar y debe cumplir los horarios y permisos del municipio.</p>
     <h3>Publicidad</h3><p>Los espacios "Destacado", "Promociones de la semana" y "Negocio de la semana" pueden ser pagados por los negocios.</p>
@@ -910,10 +982,11 @@ document.addEventListener("click", e => {
   else if (t.id==="aceptoEntrar"){ try { (($("noMostrar").checked) ? localStorage : sessionStorage).setItem(TERMS_KEY, "1"); } catch(e) {} welcomePend = false; closeAll(); }
   else if (t.id==="backBtn"){ location.hash = ""; }
   else if (t.id==="toHome"){ e.preventDefault(); location.hash = ""; route(); scrollTo(0,0); }
+  else if (t.id==="mandadoBtn" || t.id==="mandadoBtn2"){ closeAll(); $("mConWrap").hidden = $("mPago").value !== "Efectivo"; open("mandadoSheet"); }
   else if (t.id==="openCart" || t.id==="barBtn"){ renderCart(); open("cartSheet"); }
   else if (t.id==="joinBtn"){ abrirAdmin("Hola, tengo un negocio en Guacarí y quiero aparecer en Pide en Guacarí.", "¡Únete!"); }
   else if (d.copy){ navigator.clipboard?.writeText($("sentMsg").textContent).then(() => { t.textContent = "¡Copiado!"; }).catch(() => { t.textContent = "Selecciona y copia el texto"; }); }
-  else if (t.id==="clearCart"){ cart = {}; save(); renderBar(); route(); $("orderForm").reset(); $("dirWrap").hidden = true; closeAll(); }
+  else if (t.id==="clearCart"){ cart = {}; save(); renderBar(); route(); $("orderForm").reset(); actualizarEntrega(); closeAll(); }
 });
 document.querySelectorAll(".sheet").forEach(s => s.addEventListener("click", e => { if (e.target === s && s.id !== "welcomeSheet"){ const v = s.id==="legalSheet" && welcomePend; closeAll(); if (v) open("welcomeSheet"); } }));
 document.addEventListener("keydown", e => {
@@ -926,14 +999,41 @@ $("ads").addEventListener("scroll", () => { const r = $("ads"); const w = r.firs
 $("ads").addEventListener("pointerdown", autoAds);
 $("searchForm").addEventListener("submit", e => { e.preventDefault(); busqueda = $("q").value.trim(); antojo = null; renderChips(); renderRes(); if (busqueda) $("resultados").scrollIntoView({behavior: calm ? "auto" : "smooth"}); });
 $("q").addEventListener("input", () => { busqueda = $("q").value.trim(); if (busqueda) { antojo = null; renderChips(); } renderRes(); });
-$("entrega").addEventListener("change", () => { $("dirWrap").hidden = $("entrega").value === "Recojo en el local"; });
-let envios = {}, welcomePend = false;
-$("sentSheet").addEventListener("click", e => { const a = e.target.closest("[data-enviar]"); if (a && envios[a.dataset.enviar]){ registrar(envios[a.dataset.enviar]); delete envios[a.dataset.enviar]; } });
+$("entrega").addEventListener("change", actualizarEntrega);
+$("pago").addEventListener("change", actualizarEntrega);
+$("mPago").addEventListener("change", () => { $("mConWrap").hidden = $("mPago").value !== "Efectivo"; });
+$("mandadoForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const err = $("mErr"); err.textContent = "";
+  const v = id => $(id).value.trim();
+  if (!v("mDesde")) { err.textContent = "Escribe dónde recogemos."; $("mDesde").focus(); return; }
+  if (!v("mHasta")) { err.textContent = "Escribe a dónde lo llevamos."; $("mHasta").focus(); return; }
+  if (!v("mNombre")) { err.textContent = "Escribe tu nombre."; $("mNombre").focus(); return; }
+  if (v("mCel").replace(/[^0-9]/g,"").length < 7) { err.textContent = "Escribe tu celular para que el domiciliario te pueda llamar."; $("mCel").focus(); return; }
+  if (!$("mAcepto").checked) { err.textContent = "Para pedir el domiciliario debes aceptar la política de datos."; return; }
+  const con = plata(v("mConCuanto"));
+  let m = `¡Hola Pide en Guacarí! 🛵 Necesito un domiciliario.\n\n*Servicio:* ${v("mServicio")}\n*Recoger en:* ${v("mDesde")}\n*Llevar a:* ${v("mHasta")}`;
+  if (v("mDetalle")) m += `\n*Detalles:* ${v("mDetalle")}`;
+  m += `\n\nNombre: ${v("mNombre")}\nCelular: ${v("mCel")}\nPago: ${v("mPago")}` + (v("mPago")==="Efectivo" && con ? ` · paga con ${cop(con)}` : "");
+  m += `\n\n¿Cuánto vale el domicilio y en cuánto tiempo llega?`;
+  mandadoEnvio = {tipo:"mandado", neg:"pide", servicio:v("mServicio"), desde:v("mDesde"), hasta:v("mHasta"), detalle:v("mDetalle"), nombre:v("mNombre"), cel:v("mCel"), pago:v("mPago"), paga:con};
+  $("sentTitle").textContent = "¡Solicitud lista!";
+  $("sentMsg").textContent = m;
+  $("sentInfo").textContent = "Toca el botón para enviarnos tu solicitud por WhatsApp. Te respondemos con el valor y el tiempo.";
+  $("sentActions").innerHTML = `<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" data-mandado="1" href="https://wa.me/${esc(ADMIN_WHATSAPP)}?text=${encodeURIComponent(m)}" target="_blank" rel="noopener">Enviar por WhatsApp</a>`;
+  closeAll(); open("sentSheet");
+});
+let envios = {}, welcomePend = false, mandadoEnvio = null;
+$("sentSheet").addEventListener("click", e => {
+  const a = e.target.closest("[data-enviar]"); if (a && envios[a.dataset.enviar]){ registrar(envios[a.dataset.enviar]); delete envios[a.dataset.enviar]; }
+  if (e.target.closest("[data-mandado]") && mandadoEnvio){ registrar(mandadoEnvio); mandadoEnvio = null; $("mandadoForm").reset(); }
+});
 $("orderForm").addEventListener("submit", e => {
   e.preventDefault();
   const err = $("err"); err.textContent = "";
   if (!$("nombre").value.trim()) { err.textContent = "Escribe tu nombre."; $("nombre").focus(); return; }
-  if ($("entrega").value !== "Recojo en el local" && !$("direccion").value.trim()) { err.textContent = "Escribe la dirección o un punto de referencia."; $("direccion").focus(); return; }
+  if (esDom() && !$("direccion").value.trim()) { err.textContent = "Escribe la dirección o un punto de referencia."; $("direccion").focus(); return; }
+  if (esDom() && $("celular").value.replace(/[^0-9]/g,"").length < 7) { err.textContent = "Escribe tu celular para el domiciliario."; $("celular").focus(); return; }
   if (tieneAlcohol() && !$("mayor").checked) { err.textContent = "La venta de bebidas alcohólicas es solo para mayores de 18 años."; return; }
   if (!$("acepto").checked) { err.textContent = "Para enviar el pedido debes aceptar la política de datos."; return; }
   const lines = cartLines();
@@ -945,7 +1045,9 @@ $("orderForm").addEventListener("submit", e => {
   $("sentInfo").textContent = (live.length ? "Toca el botón de cada negocio para abrir WhatsApp con tu pedido. Allá lo envías y el negocio te confirma." : "")
     + (demo.length ? ` ${demo.map(x => x.neg.nombre).join(", ")} todavía no tiene WhatsApp configurado: así le llegaría el pedido.` : "");
   envios = {};
-  live.forEach(x => { const ls = lines.filter(l => l.neg.id===x.neg.id); envios[x.neg.id] = {tipo:"pedido", neg:x.neg.id, entrega:$("entrega").value, items: ls.map(l => ({k:l.v.vid, n:nombreVar(l), q:l.q, p:l.v.p}))}; });
+  live.forEach(x => { const ls = lines.filter(l => l.neg.id===x.neg.id); const d = domDe(x.neg); const pide = esDom() && d.por === "pide";
+    envios[x.neg.id] = {tipo:"pedido", neg:x.neg.id, entrega: esDom() ? (pide ? "Domicilio Pide en Guacarí" : (d.por === "no" ? "Recojo en el local" : "Domicilio del negocio")) : "Recojo en el local", items: ls.map(l => ({k:l.v.vid, n:nombreVar(l), q:l.q, p:l.v.p})),
+      dom: pide ? {nombre:$("nombre").value.trim(), dir:$("direccion").value.trim(), cel:$("celular").value.trim(), costo:d.costo, pago:$("pago").value, paga: $("pago").value==="Efectivo" ? plata($("conCuanto").value) : 0} : null}; });
   $("sentActions").innerHTML = live.map(x => `<a class="btn" style="display:inline-grid;place-items:center;text-decoration:none" data-enviar="${esc(x.neg.id)}" href="https://wa.me/${esc(x.neg.whatsapp)}?text=${encodeURIComponent(x.m)}" target="_blank" rel="noopener">Enviar a ${esc(x.neg.nombre)}</a>`).join("") + `<button class="btn ghost" type="button" data-copy="1">Copiar mensaje</button><button class="btn ghost" type="button" id="clearCart">Vaciar pedido</button>`;
   closeAll(); open("sentSheet");
 });

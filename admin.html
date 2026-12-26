@@ -77,13 +77,15 @@ input{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:
       <div class="card kpi"><span>Plata movida esta semana</span><b id="kPlataSem">$0</b></div>
       <div class="card kpi"><span>Pedidos en total</span><b id="kTot">0</b></div>
       <div class="card kpi"><span>Plata movida en total</span><b id="kPlata">$0</b></div>
+      <div class="card kpi"><span>Domicilios Pide en Guacarí este mes</span><b id="kDom">0</b></div>
+      <div class="card kpi"><span>Mandados este mes</span><b id="kMand">0</b></div>
     </div>
     <p class="nota">"Pedidos" cuenta cada vez que un cliente arma su pedido y toca enviarlo por WhatsApp. La plata es el total aproximado de esos pedidos, según los precios de la página.</p>
 
     <section class="card" style="margin-top:8px">
       <h2 style="margin-bottom:10px">Por negocio <span class="nota" id="sem"></span></h2>
       <div class="scroll"><table>
-        <thead><tr><th>Negocio</th><th>Pedidos semana</th><th>Plata semana</th><th>Pedidos total</th><th>Plata total</th><th>Visitas al perfil</th><th>Productos vistos</th></tr></thead>
+        <thead><tr><th>Negocio</th><th>Plan</th><th>Domicilios del mes</th><th>Pedidos semana</th><th>Plata semana</th><th>Pedidos total</th><th>Plata total</th><th>Visitas al perfil</th><th>Productos vistos</th></tr></thead>
         <tbody id="tNeg"></tbody>
       </table></div>
     </section>
@@ -144,7 +146,12 @@ function pintar(d){
   $("kPlata").textContent = cop(sumar(d.plata));
   $("sem").textContent = "· semana " + d.semana;
   const ids = [...new Set([...negIds(), ...Object.keys(d.pedidos||{})])];
-  $("tNeg").innerHTML = ids.map(id => `<tr><td><b>${esc(nomNeg(id))}</b></td><td class="n">${d.pedidosSemana[id]||0}</td><td class="n">${cop(d.plataSemana[id])}</td><td class="n">${d.pedidos[id]||0}</td><td class="n">${cop(d.plata[id])}</td><td class="n">${d.visitasNegocio[id]||0}</td><td class="n">${d.consultasProducto[id]||0}</td></tr>`).join("");
+  const negDe = id => (typeof NEGOCIOS !== "undefined" && NEGOCIOS.find(n => n.id===id)) || {};
+  const planDe = id => (typeof PLANES !== "undefined" && PLANES[negDe(id).plan]) || null;
+  const domCel = id => { const n = (d.domiciliosMes||{})[id]||0, pl = planDe(id); if (pl && pl.cupo){ const pasa = n > pl.cupo; return `<span style="color:${pasa?"var(--fu)":"inherit"}">${n} / ${pl.cupo}${pasa?` (+${n-pl.cupo} extra)`:""}</span>`; } return String(n); };
+  $("kDom").textContent = Object.values(d.domiciliosMes||{}).reduce((s,x) => s+x, 0);
+  $("kMand").textContent = d.mandadosMes || 0;
+  $("tNeg").innerHTML = ids.map(id => `<tr><td><b>${esc(nomNeg(id))}</b></td><td>${esc((planDe(id)||{}).n||"—")}</td><td class="n">${domCel(id)}</td><td class="n">${d.pedidosSemana[id]||0}</td><td class="n">${cop(d.plataSemana[id])}</td><td class="n">${d.pedidos[id]||0}</td><td class="n">${cop(d.plata[id])}</td><td class="n">${d.visitasNegocio[id]||0}</td><td class="n">${d.consultasProducto[id]||0}</td></tr>`).join("");
   const max = Math.max(1, ...d.dias.map(x => sumar(x.porNegocio)));
   $("dias").innerHTML = d.dias.map(x => { const n = sumar(x.porNegocio); const f = new Date(x.dia+"T12:00:00"); return `<div class="bar"><span>${f.toLocaleDateString("es-CO",{day:"numeric",month:"short"})}</span><i style="width:${n/max*100}%"></i><b>${n}</b></div>`; }).join("");
   $("tTop").innerHTML = d.top.length ? d.top.map((t,i) => `<tr><td>${i+1}</td><td>${esc(t.nombre===t.clave ? nomProd(t.clave) : t.nombre)}</td><td>${esc(nomNeg(t.clave.split("|")[0]))}</td><td class="n">${t.puntos}</td></tr>`).join("") : `<tr><td colspan="4">Todavía no hay datos esta semana.</td></tr>`;

@@ -2,6 +2,21 @@
    Para agregar o cambiar un negocio, edita este archivo. */
 
 const ADMIN_WHATSAPP = "573247734927"; // WhatsApp de Pide en Guacarí (57 + número)
+
+/* Domicilios de Pide en Guacarí */
+const DOMICILIOS = {
+  tarifa: 3500,   // lo que paga el cliente por domicilio cuando lo lleva Pide en Guacarí (plan Vitrina)
+  minutos: 40     // tiempo estimado de entrega
+};
+/* Planes para los negocios (en cada negocio: plan:"vitrina" o plan:"domicilios") */
+const PLANES = {
+  vitrina:    { n:"Plan Vitrina", precio:40000 },
+  domicilios: { n:"Plan Domicilios", precio:90000, cupo:15 }
+};
+/* En cada negocio:
+   domicilio:"pide"    -> los domicilios los lleva Pide en Guacarí
+   domicilio:"negocio" -> el negocio hace sus propios domicilios
+   destacado:true      -> pagó la pauta de Destacado de la semana: sale de primero */
 const ANTOJOS = [
   {id:"todo", n:"Todo", c:"#ff5a1f"},
   {id:"pizza", n:"Pizzas", c:"#ff8a00"},
@@ -16,7 +31,7 @@ const ANTOJOS = [
 const MAYORES = "Solo para mayores de 18 años.";
 const NEGOCIOS = [
   {
-    id:"glampa", tipoNegocio:"comida", nombre:"Glampa", subtitulo:"Repostería & Restaurante",
+    id:"glampa", tipoNegocio:"comida", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"Glampa", subtitulo:"Repostería & Restaurante",
     tags:["Hamburguesas","Sándwiches","Fresas con crema"],
     descripcion:"Todo tradicional y de la mejor calidad, con opciones diferentes para el paladar guacariceño.",
     whatsapp:"573107379624", telefono:"310 737 9624", instagram:"glampa_of",
@@ -70,7 +85,7 @@ const NEGOCIOS = [
     ]
   },
   {
-    id:"galante", tipoNegocio:"comida", nombre:"Galante", subtitulo:"Pizzería",
+    id:"galante", tipoNegocio:"comida", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"Galante", subtitulo:"Pizzería",
     tags:["Pizzas","Pastas","Cócteles"],
     descripcion:"Pizzas al horno, pastas y cócteles para compartir en pareja, en familia o con amigos.",
     whatsapp:"573225780396", telefono:"322 578 0396", instagram:"galante_pizzeria_",
@@ -139,11 +154,12 @@ const NEGOCIOS = [
     ]
   }
 ];
+/* Destacados (pauta semanal). Quita ejemplo:true cuando el negocio pague. */
 const PUBLICIDAD = [
-  {neg:"galante", t:"Noche de pizza", d:"Pizzas al horno desde $15.000, en tamaño pequeño o mediano.", img:"img/ga-pizza-vino.webp"},
-  {neg:"glampa", t:"Combo Glampa", d:"Hamburguesa clásica, papas y gaseosa personal por $25.000.", img:"img/clasica.webp"},
-  {neg:"galante", t:"Pasta fetuccini", d:"Lomo y chimichurri, carbonara, camarones y más, desde $18.000.", img:"img/ga-lomo.webp"},
-  {neg:"glampa", t:"Fresas con crema", d:"Oreo, brownie, Vaso Ramo y más, desde $12.000.", img:"img/ramo.webp"}
+  {neg:"galante", t:"Noche de pizza", d:"Pizzas al horno desde $15.000, en tamaño pequeño o mediano.", img:"img/ga-pizza-vino.webp", ejemplo:true},
+  {neg:"glampa", t:"Combo Glampa", d:"Hamburguesa clásica, papas y gaseosa personal por $25.000.", img:"img/clasica.webp", ejemplo:true},
+  {neg:"galante", t:"Pasta fetuccini", d:"Lomo y chimichurri, carbonara, camarones y más, desde $18.000.", img:"img/ga-lomo.webp", ejemplo:true},
+  {neg:"glampa", t:"Fresas con crema", d:"Oreo, brownie, Vaso Ramo y más, desde $12.000.", img:"img/ramo.webp", ejemplo:true}
 ];
 /* ================================================= */
 
