@@ -163,27 +163,28 @@ const NEGOCIOS = [
     instagram:"elbarrilazo__", // facebook:"pagina" ← agrégalo cuando lo tengas
     horas:{0:[[18,23]],1:[[18,23]],2:[[18,23]],3:[[18,23]],4:[[18,23]],5:[[18,23]],6:[[18,23]]},
     envio:true,
-    logo:"img/ba-logo.webp", portada:"img/ba-parrilla.webp", color:"#c2410c",
-    galeria:["img/ba-parrilla.webp"],
+    logo:"img/ba-logo.webp", portada:"img/ba-portada.webp", color:"#c2410c",
+    galeria:["img/ba-salchibarril.webp","img/ba-picada3.webp","img/ba-doble.webp","img/ba-fina.webp","img/ba-pecadora.webp","img/ba-chicharron.webp","img/ba-cerdo.webp"],
     promo:"Picadas ahumadas desde $25.000, personales o para compartir",
     menu:[
       {cat:"Picadas", tipo:"parrilla", items:[
         {id:"q1", n:"La caprichosa (personal)", d:"170 g de carne ahumada, costilla, chicharrón, chorizo, piña asada, moneditas de plátano y papa a la francesa.", p:25000, top:true},
-        {id:"q2", n:"La pecadora (para 2)", d:"340 g de carne ahumada, costilla, chorizo, chicharrón, moneditas de plátano, piña asada y papa a la francesa.", p:35000},
-        {id:"q3", n:"Picada para 3 personas", d:"540 g de carne ahumada, costilla, chorizo, chicharrón, moneditas de plátano, piña asada y papa a la francesa.", p:60000},
-        {id:"q4", n:"La del parche (para 4)", d:"680 g de carne ahumada, pollo, piña asada, costilla, chorizo, chicharrón y papa a la francesa.", p:75000, top:true}
+        {id:"q2", n:"La pecadora (para 2)", d:"340 g de carne ahumada, costilla, chorizo, chicharrón, moneditas de plátano, piña asada y papa a la francesa.", p:35000, img:"img/ba-pecadora.webp"},
+        {id:"q3", n:"Picada para 3 personas", d:"540 g de carne ahumada, costilla, chorizo, chicharrón, moneditas de plátano, piña asada y papa a la francesa.", p:60000, img:"img/ba-picada3.webp"},
+        {id:"q4", n:"La del parche (para 4)", d:"680 g de carne ahumada, pollo, piña asada, costilla, chorizo, chicharrón y papa a la francesa.", p:75000, top:true},
+        {id:"q5", n:"Salchi barril", d:"Chorizo y carnes ahumadas en barril, con chimichurri y guacamole.", img:"img/ba-salchibarril.webp", top:true}
       ]},
       {cat:"Parrilla", tipo:"parrilla", items:[
-        {id:"r1", n:"Filete de cerdo", d:"250 g de filete asado, con papas a la francesa y ensalada.", p:25000},
+        {id:"r1", n:"Filete de cerdo", d:"250 g de filete asado, con papas a la francesa y ensalada.", p:25000, img:"img/ba-cerdo.webp"},
         {id:"r2", n:"Filete de pollo", d:"250 g de filete de pollo asado, con papas a la francesa y ensalada.", p:25000},
         {id:"r3", n:"Costilla BBQ", d:"300 g de costilla BBQ ahumada, con papas a la francesa y ensalada.", p:28000, top:true},
-        {id:"r4", n:"Chicharrón", d:"250 g de chicharrón, con papas a la francesa y ensalada.", p:26000},
+        {id:"r4", n:"Chicharrón", d:"250 g de chicharrón, con papas a la francesa y ensalada.", p:26000, img:"img/ba-chicharron.webp"},
         {id:"r5", n:"Bondiola", d:"250 g de bondiola, con papas a la francesa y ensalada.", p:26000}
       ]},
       {cat:"Hamburguesas", tipo:"hamburguesa", items:[
         {id:"u1", n:"La clásica Barrilazo", d:"150 g de carne mixta, pan artesanal, lechuga, tomate, cebolla caramelizada, salsa y queso cheddar.", p:22000},
-        {id:"u2", n:"Doble tentación", d:"Doble carne y doble tocineta: 280 g de carne mixta, pan artesanal, lechuga, tomate, cebolla caramelizada, salsa y doble queso cheddar.", p:30000, top:true},
-        {id:"u3", n:"La Fina", d:"150 g de carne angus, pan artesanal, lechuga, tomate, tocineta, maduro gratinado, cebolla caramelizada y queso cheddar.", p:26000},
+        {id:"u2", n:"Doble tentación", d:"Doble carne y doble tocineta: 280 g de carne mixta, pan artesanal, lechuga, tomate, cebolla caramelizada, salsa y doble queso cheddar.", p:30000, top:true, img:"img/ba-doble.webp"},
+        {id:"u3", n:"La Fina", d:"150 g de carne angus, pan artesanal, lechuga, tomate, tocineta, maduro gratinado, cebolla caramelizada y queso cheddar.", p:26000, img:"img/ba-fina.webp"},
         {id:"u4", n:"La tropical", d:"150 g de carne angus, pan artesanal, lechuga, tomate, piña asada, cebolla caramelizada, queso cheddar y tocineta.", p:25000}
       ]},
       {cat:"Adicionales", tipo:"papas", items:[
