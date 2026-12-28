@@ -160,8 +160,9 @@ const NEGOCIOS = [
     descripcion:"Carnes ahumadas en barril, picadas para compartir, parrilla y hamburguesas artesanales.",
     whatsapp:"573052803292", telefono:"305 280 3292",
     direccion:"Calle 5 # 4-03",
+    // instagram:"usuario", facebook:"pagina"  ← agrégalos cuando los tengas
     horas:{0:[[18,23]],1:[[18,23]],2:[[18,23]],3:[[18,23]],4:[[18,23]],5:[[18,23]],6:[[18,23]]},
-    envio:null,
+    envio:true,
     logo:"img/ba-logo.webp", portada:"img/ba-parrilla.webp", color:"#c2410c",
     galeria:["img/ba-parrilla.webp"],
     promo:"Picadas ahumadas desde $25.000, personales o para compartir",

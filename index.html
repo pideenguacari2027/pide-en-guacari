@@ -790,8 +790,8 @@ function renderNeg(neg){
   const horas = neg.horas ? [1,2,3,4,5,6,0].map(d => { const r = neg.horas[d]; return `<span class="${d===hoy?"hoy":""}">${DIAS[d]}${d===hoy?" (hoy)":""}</span><span class="${d===hoy?"hoy":""}">${r && r.length ? r.map(([a,b]) => `${hh(a)} a ${hh(b)}`).join(" y ") : "Cerrado"}</span>`; }).join("") : "";
   const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(neg.nombre + ", " + neg.direccion + ", Guacarí, Valle del Cauca")}`;
   $("bInfo").innerHTML = `<div class="acts2">
-      ${neg.whatsapp?`<a class="wa" href="https://wa.me/${esc(neg.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`:""}
       ${neg.instagram?`<a href="https://instagram.com/${esc(neg.instagram)}" target="_blank" rel="noopener">@${esc(neg.instagram)}</a>`:""}
+      ${neg.facebook?`<a href="https://facebook.com/${esc(neg.facebook)}" target="_blank" rel="noopener">Facebook</a>`:""}
       <a href="${mapa}" target="_blank" rel="noopener">Cómo llegar</a></div>
     ${neg.galeria && neg.galeria.length ? `<div class="gal" aria-label="Fotos de ${esc(neg.nombre)}">${neg.galeria.map(g => `<img src="${esc(g)}" alt="Foto de ${esc(neg.nombre)}" loading="lazy">`).join("")}</div>` : ""}
     ${horas ? `<details><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">Ver horario</summary><div class="hours">${horas}</div></details>` : ""}
