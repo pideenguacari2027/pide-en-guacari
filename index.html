@@ -592,7 +592,9 @@ const ICON = {
 
 const $ = i => document.getElementById(i);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const cop = n => n == null ? "Por confirmar" : "$" + Math.round(n).toLocaleString("es-CO");
+const sinPrecio = ls => ls.some(l => l.v.p == null);
+const totalTxt = (t, ls) => ls.length && ls.every(l => l.v.p == null) ? "Por confirmar" : cop(t) + (sinPrecio(ls) ? " + por confirmar" : "");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const KEY = "pide-guacari-pedido-v1";
 let cart = {};
@@ -821,7 +823,7 @@ function renderProd(){
     ${p.it.d?`<p style="margin:0">${esc(p.it.d)}</p>`:""}
     ${vs.length>1?`<div class="sizes" role="group" aria-label="Escoge una opción">${vs.map((x,k) => `<button class="size" type="button" data-vi="${k}" aria-pressed="${k===psel.vi}">${esc(x.label)}<span>${cop(x.p)}</span></button>`).join("")}</div>`:`<p class="pr" style="margin:12px 0 0">${cop(v.p)}</p>`}
     <div class="stepper"><button type="button" data-pq="-1" aria-label="Menos">−</button><b id="pQ">${psel.q}</b><button type="button" data-pq="1" aria-label="Más">+</button></div>
-    <button class="btn" type="button" id="pAdd" style="width:100%">Agregar ${psel.q} · ${cop(v.p*psel.q)}</button>`;
+    <button class="btn" type="button" id="pAdd" style="width:100%">Agregar ${psel.q}${v.p == null ? "" : " · " + cop(v.p*psel.q)}</button>`;
 }
 function verProd(nid, iid){ psel = {nid, iid, vi:0, q:1}; renderProd(); closeAll(); open("prodSheet"); registrar({tipo:"vista", neg:nid, item:iid}); }
 function registrar(ev){
@@ -835,12 +837,12 @@ function registrar(ev){
 
 function renderBar(bump){
   const lines = cartLines();
-  const n = lines.reduce((s,l) => s+l.q, 0), t = lines.reduce((s,l) => s+l.q*l.v.p, 0);
+  const n = lines.reduce((s,l) => s+l.q, 0), t = lines.reduce((s,l) => s+l.q*(l.v.p||0), 0);
   const b = $("cartCount"); b.textContent = n;
   if (bump && !calm){ b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
   $("bar").hidden = !n;
   $("barCount").textContent = n + (n===1?" producto":" productos");
-  $("barTotal").textContent = cop(t);
+  $("barTotal").textContent = totalTxt(t, lines);
   document.body.style.paddingBottom = n ? "96px" : "";
 }
 let tt;
@@ -875,8 +877,8 @@ function renderCart(){
   const negs = [...new Set(lines.map(l => l.neg.id))];
   $("cartBody").innerHTML = negs.map(nid => {
     const neg = findNeg(nid), ls = lines.filter(l => l.neg.id===nid);
-    return `<h3 style="margin:10px 0 2px;color:var(--or)">${esc(neg.nombre)}</h3>` + ls.map(l => `<div class="line"><div style="width:52px;height:52px;border-radius:14px;overflow:hidden">${photo(l,"ph0")}</div><span><b>${esc(nombreVar(l))}</b><br><span class="small">${cop(l.v.p)} c/u</span></span><span class="qty"><button type="button" data-csub="${esc(nid)}|${esc(l.v.vid)}" aria-label="Quitar uno">−</button><span>${l.q}</span><button class="add" type="button" data-cadd="${esc(nid)}|${esc(l.v.vid)}" aria-label="Agregar uno">+</button></span></div>`).join("");
-  }).join("") + `<div class="total"><span>Total aproximado</span><span style="color:var(--or)">${cop(lines.reduce((s,l)=>s+l.q*l.v.p,0))}</span></div>` +
+    return `<h3 style="margin:10px 0 2px;color:var(--or)">${esc(neg.nombre)}</h3>` + ls.map(l => `<div class="line"><div style="width:52px;height:52px;border-radius:14px;overflow:hidden">${photo(l,"ph0")}</div><span><b>${esc(nombreVar(l))}</b><br><span class="small">${l.v.p == null ? "Precio por confirmar" : cop(l.v.p) + " c/u"}</span></span><span class="qty"><button type="button" data-csub="${esc(nid)}|${esc(l.v.vid)}" aria-label="Quitar uno">−</button><span>${l.q}</span><button class="add" type="button" data-cadd="${esc(nid)}|${esc(l.v.vid)}" aria-label="Agregar uno">+</button></span></div>`).join("");
+  }).join("") + `<div class="total"><span>Total aproximado</span><span style="color:var(--or)">${totalTxt(lines.reduce((s,l)=>s+l.q*(l.v.p||0),0), lines)}</span></div>` +
   (negs.length>1 ? `<p class="small" style="font-weight:700">Tu pedido tiene productos de ${negs.length} negocios: se arma un mensaje para cada uno.</p>` : "");
 }
 const CFG_DOM = typeof DOMICILIOS !== "undefined" ? DOMICILIOS : {tarifa:3500, minutos:40};
@@ -887,7 +889,7 @@ function domDe(neg){
 }
 const esDom = () => $("entrega").value === "Domicilio";
 const plata = s => parseInt(String(s||"").replace(/[^0-9]/g,"")) || 0;
-const totalNeg = (neg, ls) => ls.reduce((s,l) => s+l.q*l.v.p, 0) + (esDom() && domDe(neg).por === "pide" ? domDe(neg).costo : 0);
+const totalNeg = (neg, ls) => ls.reduce((s,l) => s+l.q*(l.v.p||0), 0) + (esDom() && domDe(neg).por === "pide" ? domDe(neg).costo : 0);
 function actualizarEntrega(){
   const dom = esDom();
   $("dirWrap").hidden = !dom; $("celWrap").hidden = !dom;
@@ -901,12 +903,13 @@ function actualizarEntrega(){
     return `<span>🛵 <b>${esc(n.nombre)}</b> hace su propio domicilio y te confirma el valor y el tiempo.</span>`; }).join("");
 }
 function buildMsg(neg, ls){
-  const sub = ls.reduce((s,l) => s+l.q*l.v.p, 0);
+  const sub = ls.reduce((s,l) => s+l.q*(l.v.p||0), 0);
   const d = domDe(neg), dom = esDom() && d.por !== "no", pide = dom && d.por === "pide";
   const total = sub + (pide ? d.costo : 0);
   let m = `¡Hola ${neg.nombre}! 👋 Te hicieron un pedido por *Pide en Guacarí* 🧡\n\n*Pedido:*\n`;
-  m += ls.map(l => `• ${l.q} x ${nombreVar(l)} (${cop(l.v.p*l.q)})`).join("\n");
-  m += `\n\n*Productos:* ${cop(sub)}`;
+  m += ls.map(l => `• ${l.q} x ${nombreVar(l)} (${l.v.p == null ? "precio por confirmar" : cop(l.v.p*l.q)})`).join("\n");
+  const sp = sinPrecio(ls);
+  m += `\n\n*Productos:* ${totalTxt(sub, ls)}`;
   if (pide) m += `\n*Domicilio:* ${d.costo ? cop(d.costo) : "gratis (plan del negocio)"}\n*Total:* ${cop(total)}`;
   m += `\nNombre: ${$("nombre").value.trim()}`;
   if (pide) m += `\n🛵 *Domicilio por Pide en Guacarí* (unos ${d.min} min). Ten el pedido listo para que lo recoja el domiciliario.`;
@@ -916,10 +919,10 @@ function buildMsg(neg, ls){
   let pago = `\nPago: ${$("pago").value}`;
   const con = plata($("conCuanto").value);
   const efectivo = $("pago").value === "Efectivo";
-  if (efectivo && con) pago += ` · paga con ${cop(con)}` + (con >= total ? ` (vueltas: ${cop(con - total)})` : "");
+  if (efectivo && con) pago += ` · paga con ${cop(con)}` + (con >= total && !sp ? ` (vueltas: ${cop(con - total)})` : "");
   m += pago;
   if (pide){
-    if (efectivo && con > total){
+    if (efectivo && con > total && !sp){
       const vueltas = con - total;
       m += `\n\n💵 *Vueltas para el domiciliario:* entrégale ${cop(vueltas)} cuando recoja el pedido, para que le dé las vueltas al cliente.`;
       m += `\nAl regresar, el domiciliario te entrega ${cop(sub + vueltas)} (productos ${cop(sub)} + las vueltas ${cop(vueltas)}).`;

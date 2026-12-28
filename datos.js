@@ -203,6 +203,32 @@ const NEGOCIOS = [
         {id:"v8", n:"Soda michelada", d:"", p:10000}
       ]}
     ]
+  },
+  {
+    id:"aylicores", tipoNegocio:"licores", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"A&L Licores 24/7", subtitulo:"Licores a domicilio, 24 horas",
+    tags:["Aguardiente","Ron","Cerveza","Hidratantes"],
+    descripcion:"Aguardiente, ron, cerveza, hidratantes y agua las 24 horas, todos los días. Productos originales y servicio a domicilio.",
+    whatsapp:"573160400583", // solo para recibir pedidos: no se muestra en la página
+    direccion:"Guacarí, Valle del Cauca",
+    horas:{0:[[0,24]],1:[[0,24]],2:[[0,24]],3:[[0,24]],4:[[0,24]],5:[[0,24]],6:[[0,24]]},
+    envio:true,
+    logo:"img/al-logo.webp", portada:"img/al-portada.webp", color:"#0f5132",
+    galeria:["img/al-botellas.webp"],
+    promo:"Abierto las 24 horas con servicio a domicilio",
+    menu:[ // precios por confirmar: cuando llegue la carta, cambia cada item por {..., p:PRECIO}
+      {cat:"Licores", tipo:"coctel", nota:"Precios por confirmar: el negocio te dice el total al recibir tu pedido.", items:[
+        {id:"l1", n:"Aguardiente", d:"Escribe en la nota la marca y el tamaño que quieres. "+MAYORES, top:true},
+        {id:"l2", n:"Ron", d:"Escribe en la nota la marca y el tamaño que quieres. "+MAYORES}
+      ]},
+      {cat:"Cervezas", tipo:"coctel", items:[
+        {id:"l3", n:"Cerveza", d:"Escribe en la nota la marca y cuántas quieres. "+MAYORES}
+      ]},
+      {cat:"Hidratantes y agua", tipo:"bebida", items:[
+        {id:"l4", n:"Gatorade", d:"Escribe en la nota el sabor."},
+        {id:"l5", n:"Electrolit", d:"Escribe en la nota el sabor."},
+        {id:"l6", n:"Agua", d:""}
+      ]}
+    ]
   }
 ];
 /* Destacados (pauta semanal). Quita ejemplo:true cuando el negocio pague. */
