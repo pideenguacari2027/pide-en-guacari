@@ -206,27 +206,32 @@ const NEGOCIOS = [
   },
   {
     id:"aylicores", tipoNegocio:"licores", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"A&L Licores 24/7", subtitulo:"Licores a domicilio, 24 horas",
-    tags:["Aguardiente","Ron","Cerveza","Hidratantes"],
+    tags:["Aguardiente","Ron","Cerveza","Por caja"],
     descripcion:"Aguardiente, ron, cerveza, hidratantes y agua las 24 horas, todos los días. Productos originales y servicio a domicilio.",
     whatsapp:"573160400583", // solo para recibir pedidos: no se muestra en la página
     direccion:"Guacarí, Valle del Cauca",
     horas:{0:[[0,24]],1:[[0,24]],2:[[0,24]],3:[[0,24]],4:[[0,24]],5:[[0,24]],6:[[0,24]]},
     envio:true,
     logo:"img/al-logo.webp", portada:"img/al-portada.webp", color:"#0f5132",
-    galeria:["img/al-botellas.webp"],
-    promo:"Abierto las 24 horas con servicio a domicilio",
-    menu:[ // precios por confirmar: cuando llegue la carta, cambia cada item por {..., p:PRECIO}
-      {cat:"Licores", tipo:"coctel", nota:"Precios por confirmar: el negocio te dice el total al recibir tu pedido.", items:[
-        {id:"l1", n:"Aguardiente", d:"Escribe en la nota la marca y el tamaño que quieres. "+MAYORES, top:true},
-        {id:"l2", n:"Ron", d:"Escribe en la nota la marca y el tamaño que quieres. "+MAYORES}
+    galeria:["img/al-botellas.webp","img/al-tapaazul.webp","img/al-amarillo.webp","img/al-ron.webp"],
+    promo:"Abierto las 24 horas, con domicilio. También venden por caja de 12 botellas",
+    menu:[
+      {cat:"Aguardiente", tipo:"coctel", items:[
+        {id:"l1", n:"Aguardiente tapa azul", d:MAYORES, opts:[["Botella",50000],["Caja x 12 botellas",500000]], img:"img/al-tapaazul.webp", top:true},
+        {id:"l2", n:"Aguardiente Amarillo de Manzanares", d:MAYORES, opts:[["Botella",65000],["Garrafa 1.500 ml",120000],["Caja x 12 botellas",660000]], img:"img/al-amarillo.webp", top:true}
+      ]},
+      {cat:"Ron", tipo:"coctel", items:[
+        {id:"l3", n:"Ron Viejo de Caldas Esencial", d:MAYORES, opts:[["Botella",55000],["Garrafa",120000],["Caja x 12 botellas",580000]], img:"img/al-ron.webp"}
       ]},
       {cat:"Cervezas", tipo:"coctel", items:[
-        {id:"l3", n:"Cerveza", d:"Escribe en la nota la marca y cuántas quieres. "+MAYORES}
+        {id:"l4", n:"Cerveza", d:MAYORES, opts:[["Póker",5000],["Águila",5000]]}
       ]},
-      {cat:"Hidratantes y agua", tipo:"bebida", items:[
-        {id:"l4", n:"Gatorade", d:"Escribe en la nota el sabor."},
-        {id:"l5", n:"Electrolit", d:"Escribe en la nota el sabor."},
-        {id:"l6", n:"Agua", d:""}
+      {cat:"Bebidas e hidratantes", tipo:"bebida", items:[
+        {id:"l5", n:"Agua", d:"", p:2000},
+        {id:"l6", n:"Gatorade", d:"Escribe en la nota el sabor.", p:5000},
+        {id:"l7", n:"Soda grande", d:"", p:6000},
+        {id:"l8", n:"Bonfiest", d:"", p:5000},
+        {id:"l9", n:"Electrolit", d:"Escribe en la nota el sabor.", p:10000}
       ]}
     ]
   }
