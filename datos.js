@@ -164,7 +164,7 @@ const NEGOCIOS = [
     horas:{0:[[18,23]],1:[[18,23]],2:[[18,23]],3:[[18,23]],4:[[18,23]],5:[[18,23]],6:[[18,23]]},
     envio:true,
     logo:"img/ba-logo.webp", portada:"img/ba-portada.webp", color:"#c2410c",
-    galeria:["img/ba-salchibarril.webp","img/ba-picada3.webp","img/ba-doble.webp","img/ba-fina.webp","img/ba-pecadora.webp","img/ba-chicharron.webp","img/ba-cerdo.webp"],
+    galeria:["img/ba-salchibarril.webp","img/ba-picada3.webp","img/ba-doble.webp","img/ba-fina.webp","img/ba-churrasco.webp","img/ba-pecadora.webp","img/ba-chicharron.webp","img/ba-cerdo.webp"],
     promo:"Picadas ahumadas desde $25.000, personales o para compartir",
     menu:[
       {cat:"Picadas", tipo:"parrilla", items:[
@@ -175,6 +175,7 @@ const NEGOCIOS = [
         {id:"q5", n:"Salchi barril", d:"Chorizo y carnes ahumadas en barril, con chimichurri y guacamole.", img:"img/ba-salchibarril.webp", top:true}
       ]},
       {cat:"Parrilla", tipo:"parrilla", items:[
+        {id:"r0", n:"Churrasco", d:"Churrasco a la parrilla con papas a la francesa y maduro.", img:"img/ba-churrasco.webp", top:true},
         {id:"r1", n:"Filete de cerdo", d:"250 g de filete asado, con papas a la francesa y ensalada.", p:25000, img:"img/ba-cerdo.webp"},
         {id:"r2", n:"Filete de pollo", d:"250 g de filete de pollo asado, con papas a la francesa y ensalada.", p:25000},
         {id:"r3", n:"Costilla BBQ", d:"300 g de costilla BBQ ahumada, con papas a la francesa y ensalada.", p:28000, top:true},
