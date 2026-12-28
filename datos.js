@@ -20,6 +20,7 @@ const PLANES = {
 const ANTOJOS = [
   {id:"todo", n:"Todo", c:"#ff5a1f"},
   {id:"pizza", n:"Pizzas", c:"#ff8a00"},
+  {id:"parrilla", n:"Picadas y parrilla", c:"#e0571f"},
   {id:"hamburguesa", n:"Hamburguesas", c:"#ffc93c"},
   {id:"pasta", n:"Pastas", c:"#ffe08a"},
   {id:"sandwich", n:"Sándwiches", c:"#ffb066"},
@@ -150,6 +151,55 @@ const NEGOCIOS = [
         {id:"k3", n:"Club Colombia", d:MAYORES, p:6000},
         {id:"k4", n:"Corona", d:MAYORES, p:8000},
         {id:"k5", n:"Stella Artois", d:MAYORES, p:8000}
+      ]}
+    ]
+  },
+  {
+    id:"barrilazo", tipoNegocio:"comida", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"El Barrilazo", subtitulo:"Picadas, parrilla y hamburguesas",
+    tags:["Picadas","Parrilla","Hamburguesas"],
+    descripcion:"Carnes ahumadas en barril, picadas para compartir, parrilla y hamburguesas artesanales.",
+    whatsapp:"573052803292", telefono:"305 280 3292",
+    direccion:"Calle 5 # 4-03",
+    horas:{0:[[18,23]],1:[[18,23]],2:[[18,23]],3:[[18,23]],4:[[18,23]],5:[[18,23]],6:[[18,23]]},
+    envio:null,
+    logo:"img/ba-logo.webp", portada:"img/ba-parrilla.webp", color:"#c2410c",
+    galeria:["img/ba-parrilla.webp"],
+    promo:"Picadas ahumadas desde $25.000, personales o para compartir",
+    menu:[
+      {cat:"Picadas", tipo:"parrilla", items:[
+        {id:"q1", n:"La caprichosa (personal)", d:"170 g de carne ahumada, costilla, chicharrón, chorizo, piña asada, moneditas de plátano y papa a la francesa.", p:25000, top:true},
+        {id:"q2", n:"La pecadora (para 2)", d:"340 g de carne ahumada, costilla, chorizo, chicharrón, moneditas de plátano, piña asada y papa a la francesa.", p:35000},
+        {id:"q3", n:"Picada para 3 personas", d:"540 g de carne ahumada, costilla, chorizo, chicharrón, moneditas de plátano, piña asada y papa a la francesa.", p:60000},
+        {id:"q4", n:"La del parche (para 4)", d:"680 g de carne ahumada, pollo, piña asada, costilla, chorizo, chicharrón y papa a la francesa.", p:75000, top:true}
+      ]},
+      {cat:"Parrilla", tipo:"parrilla", items:[
+        {id:"r1", n:"Filete de cerdo", d:"250 g de filete asado, con papas a la francesa y ensalada.", p:25000},
+        {id:"r2", n:"Filete de pollo", d:"250 g de filete de pollo asado, con papas a la francesa y ensalada.", p:25000},
+        {id:"r3", n:"Costilla BBQ", d:"300 g de costilla BBQ ahumada, con papas a la francesa y ensalada.", p:28000, top:true},
+        {id:"r4", n:"Chicharrón", d:"250 g de chicharrón, con papas a la francesa y ensalada.", p:26000},
+        {id:"r5", n:"Bondiola", d:"250 g de bondiola, con papas a la francesa y ensalada.", p:26000}
+      ]},
+      {cat:"Hamburguesas", tipo:"hamburguesa", items:[
+        {id:"u1", n:"La clásica Barrilazo", d:"150 g de carne mixta, pan artesanal, lechuga, tomate, cebolla caramelizada, salsa y queso cheddar.", p:22000},
+        {id:"u2", n:"Doble tentación", d:"Doble carne y doble tocineta: 280 g de carne mixta, pan artesanal, lechuga, tomate, cebolla caramelizada, salsa y doble queso cheddar.", p:30000, top:true},
+        {id:"u3", n:"La Fina", d:"150 g de carne angus, pan artesanal, lechuga, tomate, tocineta, maduro gratinado, cebolla caramelizada y queso cheddar.", p:26000},
+        {id:"u4", n:"La tropical", d:"150 g de carne angus, pan artesanal, lechuga, tomate, piña asada, cebolla caramelizada, queso cheddar y tocineta.", p:25000}
+      ]},
+      {cat:"Adicionales", tipo:"papas", items:[
+        {id:"a1", n:"Salsa verde o de ajo", d:"", p:1000},
+        {id:"a2", n:"Guacamole", d:"", p:2000},
+        {id:"a3", n:"Patacones", d:"", p:5000},
+        {id:"a4", n:"Papas a la francesa", d:"", p:5000}
+      ]},
+      {cat:"Bebidas", tipo:"bebida", items:[
+        {id:"v1", n:"Coca-Cola 1,5 litros", d:"", p:9000},
+        {id:"v2", n:"Postobón 1,5 litros", d:"", p:9000},
+        {id:"v3", n:"Coca-Cola personal", d:"", p:5000},
+        {id:"v4", n:"Limonada de cereza", d:"", p:11000},
+        {id:"v5", n:"Limonada de coco", d:"", p:12000},
+        {id:"v6", n:"Soda italiana frutos rojos", d:"", p:12000},
+        {id:"v7", n:"Soda italiana frutos amarillos", d:"", p:12000},
+        {id:"v8", n:"Soda michelada", d:"", p:10000}
       ]}
     ]
   }
