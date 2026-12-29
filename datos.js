@@ -167,6 +167,38 @@ const NEGOCIOS = [
         {id:"l9", n:"Electrolit", d:"Escribe en la nota el sabor.", p:10000}
       ]}
     ]
+  },
+  {
+    id:"salchisonic", tipoNegocio:"comida", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"Salchi Sonic", subtitulo:"Salchipapas, hamburguesas y costillas",
+    tags:["Salchipapas","Para compartir","Hamburguesas"],
+    descripcion:"Salchipapas personales y especiales para compartir, desde $10.000. También hamburguesa, suiza y costilla BBQ.",
+    whatsapp:"573235019835", // solo para recibir pedidos: no se muestra en la página
+    instagram:"salchisonic2024",
+    direccion:"Guacarí, Valle del Cauca",
+    envio:true,
+    logo:"img/sc-logo.webp", color:"#14287a",
+    promo:"Salchipapas para compartir: la Familiar alcanza para 5 personas",
+    menu:[
+      {cat:"Salchipapas personales", tipo:"papas", items:[
+        {id:"sc1", n:"Salchipapa Gratinada", d:"Queso, salchicha, papas y maicitos.", p:10000},
+        {id:"sc2", n:"Salchi Pollo", d:"Queso, pollo, salchicha, maicitos, papas y chicharrón.", p:12000},
+        {id:"sc3", n:"Salchi Tocineta (caja grande)", d:"Tocineta, maicitos, pollo, jamón, queso, salchicha, papas y chicharrón.", p:18000, top:true}
+      ]},
+      {cat:"Salchipapas especiales", tipo:"papas", items:[
+        {id:"sc4", n:"Salchi Costilla (para 2)", d:"Costilla, pollo, tocineta, jamón, maicitos, queso, codorniz, papas, salchicha y chicharrón.", p:22000},
+        {id:"sc5", n:"Salchi Sonic Especial (para 2)", d:"Costilla, pollo, tocineta, jamón, maicitos, codorniz, chorizo, queso, salchicha, papas y chicharrón.", p:25000, top:true},
+        {id:"sc6", n:"Salchi Sonic Reina (para 3)", d:"Costilla, pollo, tocineta, jamón, chorizo, codorniz, queso, salchicha, papas, madurito y chicharrón.", p:36000},
+        {id:"sc7", n:"Salchi Sonic Familiar (para 5)", d:"Costilla, pollo, tocineta, jamón, chorizo, codorniz, queso, salchicha, papas, madurito y chicharrón.", p:53000, top:true}
+      ]},
+      {cat:"Platos", tipo:"parrilla", items:[
+        {id:"sc8", n:"Hamburguesa", d:"Pan, carne, tocineta, jamón, cebolla caramelizada, tomate, doble queso, ripio y papas.", p:20000},
+        {id:"sc9", n:"Suiza", d:"Suiza con papa y ensalada.", p:10000},
+        {id:"sc10", n:"Costilla a la BBQ", d:"Costilla con papa y ensalada.", p:16000}
+      ]},
+      {cat:"Adiciones", tipo:"papas", items:[
+        {id:"sc11", n:"Adición", d:"Escoge cuál quieres agregar.", opts:[["Costilla",5000],["Pollo",5000],["Madurito",5000],["Papas",5000],["Chicharrón",5000]]}
+      ]}
+    ]
   }
 ];
 /* Destacados (pauta semanal). Quita ejemplo:true cuando el negocio pague. */
