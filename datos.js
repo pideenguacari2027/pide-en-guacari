@@ -215,7 +215,10 @@ const NEGOCIOS = [
         {id:"rg1", n:"Gorra agro escudo de caballo", d:"Gorra negra con caballo blanco bordado.", p:65000, img:"img/rg-gorra2.webp", top:true},
         {id:"rg2", n:"Gorra agro herradura", d:"Gorra café en gamuza con caballo y herradura bordados.", p:65000, img:"img/rg-gorra3.webp", top:true},
         {id:"rg3", n:"Gorra agro caballo y laureles", d:"Gorra negra con caballo y laureles bordados en negro.", p:65000, img:"img/rg-gorra1.webp"},
-        {id:"rg11", n:"Gorra agro toro", d:"Gorra negra con toro bordado en dorado y visera en gamuza café.", p:65000, img:"img/rg-gorra4.webp"}
+        {id:"rg11", n:"Gorra agro toro", d:"Gorra negra con toro bordado en dorado y visera en gamuza café.", p:65000, img:"img/rg-gorra4.webp"},
+        {id:"rg12", n:"Gorra agro AY blanca y negra", d:"Gorra blanca con logo AY bordado y visera negra.", p:65000, img:"img/rg-gorra5.webp"},
+        {id:"rg13", n:"Gorra agro AY negra", d:"Gorra negra con logo AY bordado y visera blanca.", p:65000, img:"img/rg-gorra6.webp"},
+        {id:"rg14", n:"Gorra agro AY beige", d:"Gorra beige con logo AY bordado.", p:65000, img:"img/rg-gorra7.webp"}
       ]},
       {cat:"Caretas", tipo:"accesorio", items:[
         {id:"rg4", n:"Careta tipo motocross amarilla", d:"Lente transparente y correa ajustable.", p:60000, img:"img/rg-careta1.webp"},
