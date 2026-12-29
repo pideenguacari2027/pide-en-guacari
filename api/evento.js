@@ -5,7 +5,7 @@ const { listo, pipeline, hoyCol, semanaCol, limpio, idOk } = require("./_db");
 const { enviarATodos } = require("./_push");
 
 // Aviso al celular del administrador con la app ntfy (tema secreto en la variable NTFY_TEMA de Vercel).
-const NOMBRES = { glampa: "Glampa", barrilazo: "El Barrilazo", aylicores: "A&L Licores 24/7", salchisonic: "Salchi Sonic", pide: "Pide en Guacarí" };
+const NOMBRES = { glampa: "Glampa", barrilazo: "El Barrilazo", aylicores: "A&L Licores 24/7", salchisonic: "Salchi Sonic", ragnar: "Ragnar Store", pide: "Pide en Guacarí" };
 const cop = n => "$" + Math.round(n || 0).toLocaleString("es-CO");
 const hoyTxt = (hoy, cosa) => hoy === 1 ? `Hoy va 1 ${cosa}` : `Hoy van ${hoy} ${cosa}s`;
 function mensaje(a, hoy) {

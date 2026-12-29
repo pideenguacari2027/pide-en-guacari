@@ -199,6 +199,35 @@ const NEGOCIOS = [
         {id:"sc11", n:"Adición", d:"Escoge cuál quieres agregar.", opts:[["Costilla",5000],["Pollo",5000],["Madurito",5000],["Papas",5000],["Chicharrón",5000]]}
       ]}
     ]
+  },
+  {
+    id:"ragnar", tipoNegocio:"ropa", sub:"accesorios", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"Ragnar Store", subtitulo:"Gorras, caretas y vapers",
+    tags:["Gorras","Caretas","Vapers"],
+    descripcion:"Gorras agro bordadas, caretas tipo motocross y vapers desechables.",
+    whatsapp:"573247734927", // PROVISIONAL: llega al administrador hasta tener el número del negocio
+    direccion:"Guacarí, Valle del Cauca",
+    envio:null,
+    logo:"img/rg-logo.webp", portada:"img/rg-portada.webp", color:"#14110c",
+    galeria:["img/rg-gorra2.webp","img/rg-gorra3.webp","img/rg-careta1.webp","img/rg-careta2.webp"],
+    promo:"Gorras agro bordadas a $65.000",
+    menu:[
+      {cat:"Gorras agro", tipo:"accesorio", items:[
+        {id:"rg1", n:"Gorra agro escudo de caballo", d:"Gorra negra con caballo blanco bordado.", p:65000, img:"img/rg-gorra2.webp", top:true},
+        {id:"rg2", n:"Gorra agro herradura", d:"Gorra café en gamuza con caballo y herradura bordados.", p:65000, img:"img/rg-gorra3.webp", top:true},
+        {id:"rg3", n:"Gorra agro caballo y laureles", d:"Gorra negra con caballo y laureles bordados en negro.", p:65000, img:"img/rg-gorra1.webp"}
+      ]},
+      {cat:"Caretas", tipo:"accesorio", items:[
+        {id:"rg4", n:"Careta tipo motocross amarilla", d:"Lente transparente y correa ajustable.", p:60000, img:"img/rg-careta1.webp"},
+        {id:"rg5", n:"Careta tipo motocross fucsia", d:"Lente oscuro y correa ajustable.", p:60000, img:"img/rg-careta2.webp"}
+      ]},
+      {cat:"Vapers (solo mayores de 18)", tipo:"vaper", nota:"Venta solo a mayores de 18 años. Contienen nicotina.", items:[
+        {id:"rg6", n:"Fume 5.000 puffs", d:"Escribe en la nota el sabor. Contiene nicotina, una sustancia altamente adictiva. "+MAYORES, p:28000, img:"img/rg-fume5000.webp"},
+        {id:"rg7", n:"Lost Mary MO5000 (5.000 puffs)", d:"Escribe en la nota el sabor. Contiene nicotina, una sustancia altamente adictiva. "+MAYORES, p:30000, img:"img/rg-lostmary.webp"},
+        {id:"rg8", n:"Fume 10.000 puffs", d:"Escribe en la nota el sabor. Contiene nicotina, una sustancia altamente adictiva. "+MAYORES, p:35000, img:"img/rg-fume10000.webp"},
+        {id:"rg9", n:"Beyond CLK6000 (12.000 puffs)", d:"Escribe en la nota el sabor. Contiene nicotina, una sustancia altamente adictiva. "+MAYORES, p:38000, img:"img/rg-beyond.webp"},
+        {id:"rg10", n:"Lost Angel 50.000 puffs", d:"Escribe en la nota el sabor. Contiene nicotina, una sustancia altamente adictiva. "+MAYORES, p:55000, img:"img/rg-lostangel.webp"}
+      ]}
+    ]
   }
 ];
 /* Destacados (pauta semanal). Quita ejemplo:true cuando el negocio pague. */
