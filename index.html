@@ -110,14 +110,14 @@ header.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
       <h1>¿Qué se te antoja hoy? <span>Pídelo en Guacarí.</span></h1>
       <p>Menús, precios y promos de los negocios del pueblo. Arma tu pedido y le llega directo al negocio por WhatsApp.</p>
       <form class="search" id="searchForm" role="search">
-        <input id="q" type="search" placeholder="Busca un negocio o un antojo: Galante, pizza…" aria-label="Buscar un negocio o un antojo">
+        <input id="q" type="search" placeholder="Busca un negocio o un antojo: picada, fresas…" aria-label="Buscar un negocio o un antojo">
         <button class="btn" type="submit">Buscar</button>
       </form>
       <button class="mandado" type="button" id="mandadoBtn"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18.5" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 17h6l2-6h-4l-2 3H6M14 7h3l1.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Pedir un domiciliario</b><small>Mandados, compras y recogidas en Guacarí</small></span></button>
     </div>
     <div class="stack" aria-hidden="true">
       <figure class="a float"><img src="img/gloria.webp" alt=""><figcaption>Burger en Glampa</figcaption></figure>
-      <figure class="b float d2"><img src="img/ga-pizza-vino.webp" alt=""><figcaption>Pizza en Galante</figcaption></figure>
+      <figure class="b float d2"><img src="img/ba-doble.webp" alt=""><figcaption>Burger en El Barrilazo</figcaption></figure>
       <figure class="c float d3"><img src="img/fresa.webp" alt=""><figcaption>Fresas en Glampa</figcaption></figure>
     </div>
   </div>
@@ -655,7 +655,8 @@ function pcard(p, rank){
     <div class="row"><span class="pr">${precioTxt(p.it)}</span>${addBtn(p)}</div></div></article>`;
 }
 function renderChips(){
-  $("chips").innerHTML = ANTOJOS.filter(a => a.id!=="todo").map(a => `<button class="chip" type="button" data-antojo="${a.id}" aria-pressed="${a.id===antojo}"><span class="ic" style="background:${a.c}">${ICON[a.id]}</span>${esc(a.n)}</button>`).join("");
+  const conItems = new Set(NEGOCIOS.flatMap(n => n.menu.filter(c => c.items.length).map(c => c.tipo)));
+  $("chips").innerHTML = ANTOJOS.filter(a => a.id!=="todo" && conItems.has(a.id)).map(a => `<button class="chip" type="button" data-antojo="${a.id}" aria-pressed="${a.id===antojo}"><span class="ic" style="background:${a.c}">${ICON[a.id]}</span>${esc(a.n)}</button>`).join("");
 }
 let adIx = 0, adTimer;
 const ADS = mezclar(PUBLICIDAD, 2);

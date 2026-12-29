@@ -86,75 +86,6 @@ const NEGOCIOS = [
     ]
   },
   {
-    id:"galante", tipoNegocio:"comida", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"Galante", subtitulo:"Pizzería",
-    tags:["Pizzas","Pastas","Cócteles"],
-    descripcion:"Pizzas al horno, pastas y cócteles para compartir en pareja, en familia o con amigos.",
-    whatsapp:"573225780396", telefono:"322 578 0396", instagram:"galante_pizzeria_",
-    direccion:"Guacarí, Valle del Cauca",
-    horas:{4:[[12,15],[18,24]],5:[[12,15],[18,24]],6:[[12,15],[18,24]],0:[[12,15],[18,24]]},
-    envio:true,
-    logo:"img/ga-logo.webp", portada:"img/ga-pizza-vino.webp", color:"#9b1b30",
-    galeria:["img/ga-pizza-vino.webp","img/ga-margarita.webp","img/ga-lomo.webp","img/ga-carbonara.webp","img/ga-curazao.webp","img/ga-lasana.webp","img/ga-gratinada.webp"],
-    promo:"Pizzas al horno desde $15.000, en tamaño pequeño o mediano",
-    menu:[
-      {cat:"Pizzas", tipo:"pizza", nota:"Cada pizza viene en tamaño pequeño o mediano.", items:[
-        {id:"z1", n:"Margarita", d:"Tomate, orégano, albahaca, mozzarella y salsa napolitana.", opts:[["Pequeña",18000],["Mediana",28000]], img:"img/ga-margarita.webp", top:true},
-        {id:"z2", n:"Peperoni", d:"Peperoni, mozzarella y salsa napolitana.", opts:[["Pequeña",18000],["Mediana",28000]], img:"img/ga-pizza-vino.webp", top:true},
-        {id:"z3", n:"Carnes", d:"Chorizo, cabano, salchicha, jamón, mozzarella y salsa napolitana.", opts:[["Pequeña",22000],["Mediana",32000]]},
-        {id:"z4", n:"Jamón y queso", d:"Jamón de cerdo, mozzarella y salsa napolitana.", opts:[["Pequeña",15000],["Mediana",25000]]},
-        {id:"z5", n:"4 quesos", d:"Gouda, munchester, parmesano, mozzarella y salsa napolitana.", opts:[["Pequeña",20000],["Mediana",30000]]},
-        {id:"z6", n:"Pollo y pesto", d:"Pollo, pesto, mozzarella y salsa napolitana.", opts:[["Pequeña",22000],["Mediana",32000]]},
-        {id:"z7", n:"Hawaiana", d:"Piña calada, jamón, mozzarella y salsa napolitana.", opts:[["Pequeña",18000],["Mediana",28000]]},
-        {id:"z8", n:"Camarón", d:"Camarón al ajillo, pesto, mozzarella y salsa napolitana.", opts:[["Pequeña",24000],["Mediana",34000]]},
-        {id:"z9", n:"Galante", d:"Tomate seco, almendras, pesto, mozzarella y salsa napolitana.", opts:[["Pequeña",22000],["Mediana",32000]]},
-        {id:"z10", n:"Serrano", d:"Champiñón, jamón serrano, mozzarella y salsa napolitana.", opts:[["Pequeña",22000],["Mediana",32000]]},
-        {id:"z11", n:"Brisket", d:"Res ahumada, salsa de carnes, mozzarella y salsa napolitana.", opts:[["Pequeña",22000],["Mediana",32000]]},
-        {id:"z12", n:"Pollo y champiñones", d:"Pollo, champiñón, mozzarella y salsa napolitana.", opts:[["Pequeña",22000],["Mediana",32000]]},
-        {id:"z13", n:"Nutella", d:"Nutella, masmelos y maní.", opts:[["Pequeña",18000],["Mediana",28000]]}
-      ]},
-      {cat:"Pastas", tipo:"pasta", items:[
-        {id:"p1", n:"Lomo y chimichurri", d:"Pasta fetuccini, lomo de res, chorizo y chimichurri.", p:24000, img:"img/ga-lomo.webp", top:true},
-        {id:"p2", n:"Boloñesa", d:"Pasta fetuccini, carne molida, salsa napolitana y queso parmesano.", p:18000},
-        {id:"p3", n:"Pasta gratinada", d:"Pollo, maíz, jamón, queso y pasta corta.", p:24000, img:"img/ga-gratinada.webp"},
-        {id:"p4", n:"Pollo", d:"Pasta fetuccini, pollo, cilantro, queso crema y salsa bechamel.", p:22000},
-        {id:"p5", n:"Carbonara", d:"Pasta fetuccini, tocineta y salsa bechamel.", p:18000, img:"img/ga-carbonara.webp", top:true},
-        {id:"p6", n:"Camarones", d:"Pasta fetuccini, camarón, cebolla morada y salsa bechamel.", p:24000},
-        {id:"p7", n:"Pollo y queso", d:"Pasta fetuccini, pollo, queso munchester, queso crema, mozzarella y parmesano.", p:25000},
-        {id:"p8", n:"Pollo y champiñones", d:"Pasta fetuccini, pollo, champiñones, salsa bechamel y parmesano.", p:22000},
-        {id:"p9", n:"Lasaña", d:"Carne molida, pollo, salsa napolitana, salsa bechamel y queso mozzarella.", p:25000, img:"img/ga-lasana.webp", top:true}
-      ]},
-      {cat:"Sándwiches", tipo:"sandwich", items:[
-        {id:"w1", n:"Sándwich de tocineta", d:"Base de pizza, mozzarella, lechuga, tomate horneado, tocineta y maíz.", p:16000},
-        {id:"w2", n:"Sándwich de pechuga", d:"Base de pizza, mozzarella, lechuga, tomate horneado y salsa de carnes.", p:18000},
-        {id:"w3", n:"Sándwich de res", d:"Base de pizza, mozzarella, lechuga, tomate horneado, res ahumada y salsa de carnes.", p:20000},
-        {id:"w4", n:"Sándwich ligero", d:"Mozzarella, albahaca, tomate horneado y salsa napolitana.", p:14000}
-      ]},
-      {cat:"Cócteles", tipo:"coctel", items:[
-        {id:"c1", n:"Curazao", d:"Vodka, licor de curazao, limón, Sprite y Tajín. "+MAYORES, p:20000, img:"img/ga-curazao.webp", top:true},
-        {id:"c2", n:"Margarita tropical", d:"Tequila, limón, blue curazao y jugo de naranja. "+MAYORES, p:18000},
-        {id:"c3", n:"Calimocho", d:"Vino tinto y Coca-Cola. "+MAYORES, p:24000},
-        {id:"c4", n:"Vino alegre", d:"Tequila, limón, sirope, soda y vino tinto. "+MAYORES, p:24000}
-      ]},
-      {cat:"Bebidas", tipo:"bebida", items:[
-        {id:"d1", n:"Soda de frutos rojos", d:"", p:9000},
-        {id:"d2", n:"Soda de frutos amarillos", d:"", p:9000},
-        {id:"d3", n:"Limonada natural", d:"", p:6000},
-        {id:"d4", n:"Limonada de coco", d:"", p:9000},
-        {id:"d5", n:"Limonada cerezada", d:"", p:9000},
-        {id:"d6", n:"Gaseosa personal", d:"", p:4000},
-        {id:"d7", n:"Agua personal", d:"", p:4000},
-        {id:"d8", n:"Té Hatsu", d:"", p:6000}
-      ]},
-      {cat:"Cervezas", tipo:"coctel", items:[
-        {id:"k1", n:"Póker", d:MAYORES, p:4000},
-        {id:"k2", n:"Águila", d:MAYORES, p:4000},
-        {id:"k3", n:"Club Colombia", d:MAYORES, p:6000},
-        {id:"k4", n:"Corona", d:MAYORES, p:8000},
-        {id:"k5", n:"Stella Artois", d:MAYORES, p:8000}
-      ]}
-    ]
-  },
-  {
     id:"barrilazo", tipoNegocio:"comida", plan:"vitrina", domicilio:"negocio", destacado:false, nombre:"El Barrilazo", subtitulo:"Picadas, parrilla y hamburguesas",
     tags:["Picadas","Parrilla","Hamburguesas"],
     descripcion:"Carnes ahumadas en barril, picadas para compartir, parrilla y hamburguesas artesanales.",
@@ -240,23 +171,23 @@ const NEGOCIOS = [
 ];
 /* Destacados (pauta semanal). Quita ejemplo:true cuando el negocio pague. */
 const PUBLICIDAD = [
-  {neg:"galante", t:"Noche de pizza", d:"Pizzas al horno desde $15.000, en tamaño pequeño o mediano.", img:"img/ga-pizza-vino.webp", ejemplo:true},
+  {neg:"barrilazo", t:"Picadas ahumadas", d:"Personales o para compartir, desde $25.000.", img:"img/ba-picada3.webp", ejemplo:true},
   {neg:"glampa", t:"Combo Glampa", d:"Hamburguesa clásica, papas y gaseosa personal por $25.000.", img:"img/clasica.webp", ejemplo:true},
-  {neg:"galante", t:"Pasta fetuccini", d:"Lomo y chimichurri, carbonara, camarones y más, desde $18.000.", img:"img/ga-lomo.webp", ejemplo:true},
+  {neg:"aylicores", t:"Licores 24/7", d:"Aguardiente, ron y cerveza a cualquier hora. También por caja.", img:"img/al-botellas.webp", ejemplo:true},
   {neg:"glampa", t:"Fresas con crema", d:"Oreo, brownie, Vaso Ramo y más, desde $12.000.", img:"img/ramo.webp", ejemplo:true}
 ];
 /* ================================================= */
 
-/* Negocio de la semana: escribe el id de un negocio (ej. "galante").
+/* Negocio de la semana: escribe el id de un negocio (ej. "barrilazo").
    Vacío = cambia solo cada semana entre todos los negocios. */
 const NEGOCIO_SEMANA = "";
 
 /* Promociones de la semana: el espacio principal de pauta (plato estrella de cada negocio).
    Quita ejemplo:true cuando sea una promoción pagada de verdad. */
 const PROMOS_SEMANA = [
-  {neg:"galante", t:"Pizza Margarita mediana", d:"Tomate, albahaca y mozzarella al horno, a $28.000.", img:"img/ga-margarita.webp", ejemplo:true},
+  {neg:"barrilazo", t:"Doble tentación", d:"Doble carne y doble tocineta, a $30.000.", img:"img/ba-doble.webp", ejemplo:true},
   {neg:"glampa", t:"Fresa Vaso Ramo", d:"Fresas, crema artesanal y Chocoramo, a $15.000.", img:"img/ramo.webp", ejemplo:true},
-  {neg:"galante", t:"Lasaña de la casa", d:"Carne molida y pollo gratinados, a $25.000.", img:"img/ga-lasana.webp", ejemplo:true},
+  {neg:"barrilazo", t:"La pecadora para 2", d:"Carne ahumada, costilla, chorizo y chicharrón, a $35.000.", img:"img/ba-pecadora.webp", ejemplo:true},
   {neg:"glampa", t:"Combo Glampa", d:"Hamburguesa clásica, papas y gaseosa, a $25.000.", img:"img/clasica.webp", ejemplo:true}
 ];
 
