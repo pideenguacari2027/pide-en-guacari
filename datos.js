@@ -157,14 +157,15 @@ const NEGOCIOS = [
         {id:"l3", n:"Ron Viejo de Caldas Esencial", d:MAYORES, opts:[["Botella",55000],["Garrafa",120000],["Caja x 12 botellas",580000]], img:"img/al-ron.webp"}
       ]},
       {cat:"Cervezas", tipo:"coctel", items:[
-        {id:"l4", n:"Cerveza", d:MAYORES, opts:[["Póker",5000],["Águila",5000]]}
+        {id:"l4", n:"Cerveza Póker", d:MAYORES, p:5000, img:"img/al-poker.webp"},
+        {id:"l10", n:"Cerveza Águila Light", d:MAYORES, p:5000, img:"img/al-aguila.webp"}
       ]},
       {cat:"Bebidas e hidratantes", tipo:"bebida", items:[
-        {id:"l5", n:"Agua", d:"", p:2000},
-        {id:"l6", n:"Gatorade", d:"Escribe en la nota el sabor.", p:5000},
-        {id:"l7", n:"Soda grande", d:"", p:6000},
-        {id:"l8", n:"Bonfiest", d:"", p:5000},
-        {id:"l9", n:"Electrolit", d:"Escribe en la nota el sabor.", p:10000}
+        {id:"l5", n:"Agua", d:"", p:2000, img:"img/al-agua.webp"},
+        {id:"l6", n:"Gatorade", d:"Escribe en la nota el sabor.", p:5000, img:"img/al-gatorade.webp"},
+        {id:"l7", n:"Soda Bretaña grande", d:"", p:6000, img:"img/al-bretana.webp"},
+        {id:"l8", n:"Bonfiest Plus", d:"Sobre efervescente.", p:5000, img:"img/al-bonfiest.webp"},
+        {id:"l9", n:"Electrolit", d:"Escribe en la nota el sabor.", p:10000, img:"img/al-electrolit.webp"}
       ]}
     ]
   },
